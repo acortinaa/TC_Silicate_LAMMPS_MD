@@ -1,0 +1,483 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nty/global//global/global/global}
+    \entry{AT2}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=e73ce85b6ae336bbe26cae16a6933a0a}{%
+           family={Allen},
+           familyi={A\bibinitperiod},
+           given={Michael\bibnamedelima P.},
+           giveni={M\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=ab3a1db3dbb265efade39f6ef37fa88c}{%
+           family={Tildesley},
+           familyi={T\bibinitperiod},
+           given={Dominic\bibnamedelima J.},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Oxford}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press}%
+      }
+      \strng{namehash}{5b8830545e1be1d1b7d074817a858cd7}
+      \strng{fullhash}{5b8830545e1be1d1b7d074817a858cd7}
+      \strng{fullhashraw}{5b8830545e1be1d1b7d074817a858cd7}
+      \strng{bibnamehash}{5b8830545e1be1d1b7d074817a858cd7}
+      \strng{authorbibnamehash}{5b8830545e1be1d1b7d074817a858cd7}
+      \strng{authornamehash}{5b8830545e1be1d1b7d074817a858cd7}
+      \strng{authorfullhash}{5b8830545e1be1d1b7d074817a858cd7}
+      \strng{authorfullhashraw}{5b8830545e1be1d1b7d074817a858cd7}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{title}{Computer Simulation of Liquids}
+      \field{year}{2017}
+    \endentry
+    \entry{vanBeest1990}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=38f087c060ea6664c691b001f6170afb}{%
+           family={Beest},
+           familyi={B\bibinitperiod},
+           given={B.\bibnamedelimi W.\bibnamedelimi H.},
+           giveni={B\bibinitperiod\bibinitdelim W\bibinitperiod\bibinitdelim H\bibinitperiod},
+           prefix={van},
+           prefixi={v\bibinitperiod}}}%
+        {{hash=3b6d3981d4c7de35a264769feda93a26}{%
+           family={Kramer},
+           familyi={K\bibinitperiod},
+           given={G.\bibnamedelimi J.},
+           giveni={G\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=6b6b08819980315fa0ed9d58810ddfab}{%
+           family={Santen},
+           familyi={S\bibinitperiod},
+           given={R.\bibnamedelimi A.},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod},
+           prefix={van},
+           prefixi={v\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society (APS)}%
+      }
+      \strng{namehash}{8861ea2992b5488660828682282da907}
+      \strng{fullhash}{8861ea2992b5488660828682282da907}
+      \strng{fullhashraw}{8861ea2992b5488660828682282da907}
+      \strng{bibnamehash}{8861ea2992b5488660828682282da907}
+      \strng{authorbibnamehash}{8861ea2992b5488660828682282da907}
+      \strng{authornamehash}{8861ea2992b5488660828682282da907}
+      \strng{authorfullhash}{8861ea2992b5488660828682282da907}
+      \strng{authorfullhashraw}{8861ea2992b5488660828682282da907}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0031-9007}
+      \field{journaltitle}{Physical Review Letters}
+      \field{month}{4}
+      \field{number}{16}
+      \field{title}{Force fields for silicas and aluminophosphates based on ab initio calculations}
+      \field{volume}{64}
+      \field{year}{1990}
+      \field{pages}{1955\bibrangedash 1958}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.1103/physrevlett.64.1955
+      \endverb
+      \verb{urlraw}
+      \verb http://dx.doi.org/10.1103/PhysRevLett.64.1955
+      \endverb
+      \verb{url}
+      \verb http://dx.doi.org/10.1103/PhysRevLett.64.1955
+      \endverb
+    \endentry
+    \entry{FrenkelSmit2002}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=7191fa8dca47b12000be59cbab02be45}{%
+           family={Frenkel},
+           familyi={F\bibinitperiod},
+           given={Daan},
+           giveni={D\bibinitperiod}}}%
+        {{hash=cf1b6974a4d7bd013e533aea5fcda164}{%
+           family={Smit},
+           familyi={S\bibinitperiod},
+           given={Berend},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {San Diego}%
+      }
+      \list{publisher}{1}{%
+        {Academic Press}%
+      }
+      \strng{namehash}{3bbfb81f9905414b41a8d83b8c6c6626}
+      \strng{fullhash}{3bbfb81f9905414b41a8d83b8c6c6626}
+      \strng{fullhashraw}{3bbfb81f9905414b41a8d83b8c6c6626}
+      \strng{bibnamehash}{3bbfb81f9905414b41a8d83b8c6c6626}
+      \strng{authorbibnamehash}{3bbfb81f9905414b41a8d83b8c6c6626}
+      \strng{authornamehash}{3bbfb81f9905414b41a8d83b8c6c6626}
+      \strng{authorfullhash}{3bbfb81f9905414b41a8d83b8c6c6626}
+      \strng{authorfullhashraw}{3bbfb81f9905414b41a8d83b8c6c6626}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{title}{Understanding Molecular Simulation: From Algorithms to Applications}
+      \field{year}{2002}
+    \endentry
+    \entry{Huang2009}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=baa08f8ee556796fa9a0a2d79dd0ac28}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Zhengxing},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=56b83ddca0b889ee200f1ec2a1e4e6f2}{%
+           family={Tang},
+           familyi={T\bibinitperiod},
+           given={Zhenan},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=94658a16389c695058255d9358d09cdd}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Jun},
+           giveni={J\bibinitperiod}}}%
+        {{hash=7f7c3b92cf41340d1ac53a52a032755f}{%
+           family={Bai},
+           familyi={B\bibinitperiod},
+           given={Suyuan},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier BV}%
+      }
+      \strng{namehash}{71d61f97b6f1b0ffa4a0ca7817abf1f8}
+      \strng{fullhash}{41e77e82d89f13b650f681e8fd1a6c1a}
+      \strng{fullhashraw}{41e77e82d89f13b650f681e8fd1a6c1a}
+      \strng{bibnamehash}{71d61f97b6f1b0ffa4a0ca7817abf1f8}
+      \strng{authorbibnamehash}{71d61f97b6f1b0ffa4a0ca7817abf1f8}
+      \strng{authornamehash}{71d61f97b6f1b0ffa4a0ca7817abf1f8}
+      \strng{authorfullhash}{41e77e82d89f13b650f681e8fd1a6c1a}
+      \strng{authorfullhashraw}{41e77e82d89f13b650f681e8fd1a6c1a}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0921-4526}
+      \field{journaltitle}{Physica B: Condensed Matter}
+      \field{number}{12-13}
+      \field{title}{Thermal conductivity of amorphous and crystalline thin films by molecular dynamics simulation}
+      \field{volume}{404}
+      \field{year}{2009}
+      \field{pages}{1790\bibrangedash 1793}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.1016/j.physb.2009.02.022
+      \endverb
+      \verb{urlraw}
+      \verb http://dx.doi.org/10.1016/j.physb.2009.02.022
+      \endverb
+      \verb{url}
+      \verb http://dx.doi.org/10.1016/j.physb.2009.02.022
+      \endverb
+    \endentry
+    \entry{Larkin2014}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=d645f2a812641386f0e003636e75e4b4}{%
+           family={Larkin},
+           familyi={L\bibinitperiod},
+           given={Jason\bibnamedelima M.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=71d762e859b41576262e3ff32aa24634}{%
+           family={McGaughey},
+           familyi={M\bibinitperiod},
+           given={Alan\bibnamedelimb J.\bibnamedelimi H.},
+           giveni={A\bibinitperiod\bibinitdelim J\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society (APS)}%
+      }
+      \strng{namehash}{34a3dec1e83fa49d2cbbcf59c506bab8}
+      \strng{fullhash}{34a3dec1e83fa49d2cbbcf59c506bab8}
+      \strng{fullhashraw}{34a3dec1e83fa49d2cbbcf59c506bab8}
+      \strng{bibnamehash}{34a3dec1e83fa49d2cbbcf59c506bab8}
+      \strng{authorbibnamehash}{34a3dec1e83fa49d2cbbcf59c506bab8}
+      \strng{authornamehash}{34a3dec1e83fa49d2cbbcf59c506bab8}
+      \strng{authorfullhash}{34a3dec1e83fa49d2cbbcf59c506bab8}
+      \strng{authorfullhashraw}{34a3dec1e83fa49d2cbbcf59c506bab8}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1550-235X}
+      \field{journaltitle}{Physical Review B}
+      \field{month}{4}
+      \field{number}{14}
+      \field{title}{Thermal conductivity accumulation in amorphous silica and amorphous silicon}
+      \field{volume}{89}
+      \field{year}{2014}
+      \true{nocite}
+      \verb{doi}
+      \verb 10.1103/physrevb.89.144303
+      \endverb
+      \verb{urlraw}
+      \verb http://dx.doi.org/10.1103/PhysRevB.89.144303
+      \endverb
+      \verb{url}
+      \verb http://dx.doi.org/10.1103/PhysRevB.89.144303
+      \endverb
+    \endentry
+    \entry{McGaughey2004}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=e38f2ee2c093a7379f6599f4c68b89cc}{%
+           family={McGaughey},
+           familyi={M\bibinitperiod},
+           given={A.J.H.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=25bea99f3181d3870d9b2f68ad969dc1}{%
+           family={Kaviany},
+           familyi={K\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier BV}%
+      }
+      \strng{namehash}{6da64c06ac6285ae7ed5d3d2e53aacb8}
+      \strng{fullhash}{6da64c06ac6285ae7ed5d3d2e53aacb8}
+      \strng{fullhashraw}{6da64c06ac6285ae7ed5d3d2e53aacb8}
+      \strng{bibnamehash}{6da64c06ac6285ae7ed5d3d2e53aacb8}
+      \strng{authorbibnamehash}{6da64c06ac6285ae7ed5d3d2e53aacb8}
+      \strng{authornamehash}{6da64c06ac6285ae7ed5d3d2e53aacb8}
+      \strng{authorfullhash}{6da64c06ac6285ae7ed5d3d2e53aacb8}
+      \strng{authorfullhashraw}{6da64c06ac6285ae7ed5d3d2e53aacb8}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0017-9310}
+      \field{journaltitle}{International Journal of Heat and Mass Transfer}
+      \field{month}{4}
+      \field{number}{8-9}
+      \field{title}{Thermal conductivity decomposition and analysis using molecular dynamics simulations. Part I. Lennard-Jones argon}
+      \field{volume}{47}
+      \field{year}{2004}
+      \field{pages}{1783\bibrangedash 1798}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1016/j.ijheatmasstransfer.2003.11.002
+      \endverb
+      \verb{urlraw}
+      \verb http://dx.doi.org/10.1016/j.ijheatmasstransfer.2003.11.002
+      \endverb
+      \verb{url}
+      \verb http://dx.doi.org/10.1016/j.ijheatmasstransfer.2003.11.002
+      \endverb
+    \endentry
+    \entry{MullerPlathe1997}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=4adaf82741a34934a97c2c6ebd40a98d}{%
+           family={Müller-Plathe},
+           familyi={M\bibinithyphendelim P\bibinitperiod},
+           given={Florian},
+           giveni={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{4adaf82741a34934a97c2c6ebd40a98d}
+      \strng{fullhash}{4adaf82741a34934a97c2c6ebd40a98d}
+      \strng{fullhashraw}{4adaf82741a34934a97c2c6ebd40a98d}
+      \strng{bibnamehash}{4adaf82741a34934a97c2c6ebd40a98d}
+      \strng{authorbibnamehash}{4adaf82741a34934a97c2c6ebd40a98d}
+      \strng{authornamehash}{4adaf82741a34934a97c2c6ebd40a98d}
+      \strng{authorfullhash}{4adaf82741a34934a97c2c6ebd40a98d}
+      \strng{authorfullhashraw}{4adaf82741a34934a97c2c6ebd40a98d}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Journal of Chemical Physics}
+      \field{number}{14}
+      \field{title}{A simple nonequilibrium molecular dynamics method for calculating the thermal conductivity}
+      \field{volume}{106}
+      \field{year}{1997}
+      \field{pages}{6082\bibrangedash 6085}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.1063/1.473271
+      \endverb
+    \endentry
+    \entry{Pamungkas2011}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=bcc6e9fed7484dbae58a15906d42aca9}{%
+           family={Pamungkas},
+           familyi={P\bibinitperiod},
+           given={Mauludi\bibnamedelima Ariesto},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=caba38dd661167e161d46be4c4c8e2c3}{%
+           family={Joe},
+           familyi={J\bibinitperiod},
+           given={Minwoong},
+           giveni={M\bibinitperiod}}}%
+        {{hash=70775a2223cb796efaab3c775b539566}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={Byung-Hyun},
+           giveni={B\bibinithyphendelim H\bibinitperiod}}}%
+        {{hash=60db7f6e8b3c1550f314a8fa722dcd8f}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Kwang-Ryeol},
+           giveni={K\bibinithyphendelim R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {AIP Publishing}%
+      }
+      \strng{namehash}{f3739176f1da3167fa17f70238a29c9d}
+      \strng{fullhash}{04ed964f8d1d0923f7314788fad69d9b}
+      \strng{fullhashraw}{04ed964f8d1d0923f7314788fad69d9b}
+      \strng{bibnamehash}{f3739176f1da3167fa17f70238a29c9d}
+      \strng{authorbibnamehash}{f3739176f1da3167fa17f70238a29c9d}
+      \strng{authornamehash}{f3739176f1da3167fa17f70238a29c9d}
+      \strng{authorfullhash}{04ed964f8d1d0923f7314788fad69d9b}
+      \strng{authorfullhashraw}{04ed964f8d1d0923f7314788fad69d9b}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1089-7550}
+      \field{journaltitle}{Journal of Applied Physics}
+      \field{number}{5}
+      \field{title}{Reactive molecular dynamics simulation of early stage of dry oxidation of Si (100) surface}
+      \field{volume}{110}
+      \field{year}{2011}
+      \verb{doi}
+      \verb 10.1063/1.3632968
+      \endverb
+      \verb{urlraw}
+      \verb http://dx.doi.org/10.1063/1.3632968
+      \endverb
+      \verb{url}
+      \verb http://dx.doi.org/10.1063/1.3632968
+      \endverb
+    \endentry
+    \entry{Schelling2002}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=221eba260a52abb5781231b367d87081}{%
+           family={Schelling},
+           familyi={S\bibinitperiod},
+           given={Patrick\bibnamedelima K.},
+           giveni={P\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=affb4e203e1403d75e6e63b4ac758f9c}{%
+           family={Phillpot},
+           familyi={P\bibinitperiod},
+           given={Simon\bibnamedelima R.},
+           giveni={S\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=ebf62a6c95a9ef8821da65b778125980}{%
+           family={Keblinski},
+           familyi={K\bibinitperiod},
+           given={Pawel},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{013b147f9f18127f5fb4498ec0dfb779}
+      \strng{fullhash}{013b147f9f18127f5fb4498ec0dfb779}
+      \strng{fullhashraw}{013b147f9f18127f5fb4498ec0dfb779}
+      \strng{bibnamehash}{013b147f9f18127f5fb4498ec0dfb779}
+      \strng{authorbibnamehash}{013b147f9f18127f5fb4498ec0dfb779}
+      \strng{authornamehash}{013b147f9f18127f5fb4498ec0dfb779}
+      \strng{authorfullhash}{013b147f9f18127f5fb4498ec0dfb779}
+      \strng{authorfullhashraw}{013b147f9f18127f5fb4498ec0dfb779}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physical Review B}
+      \field{month}{3}
+      \field{number}{14}
+      \field{title}{Comparison of atomic-level simulation methods for computing thermal conductivity}
+      \field{volume}{65}
+      \field{year}{2002}
+      \field{pages}{144306}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevB.65.144306
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1103/PhysRevB.65.144306
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1103/PhysRevB.65.144306
+      \endverb
+    \endentry
+    \entry{Volz2000}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=126d5293d6478aa08a944bbfc579c79d}{%
+           family={Volz},
+           familyi={V\bibinitperiod},
+           given={Sebastian\bibnamedelima G.},
+           giveni={S\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=293c31f46eb012efc4b2449215c92484}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Gang},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society (APS)}%
+      }
+      \strng{namehash}{7157643b913fdc75670f019fb911de6d}
+      \strng{fullhash}{7157643b913fdc75670f019fb911de6d}
+      \strng{fullhashraw}{7157643b913fdc75670f019fb911de6d}
+      \strng{bibnamehash}{7157643b913fdc75670f019fb911de6d}
+      \strng{authorbibnamehash}{7157643b913fdc75670f019fb911de6d}
+      \strng{authornamehash}{7157643b913fdc75670f019fb911de6d}
+      \strng{authorfullhash}{7157643b913fdc75670f019fb911de6d}
+      \strng{authorfullhashraw}{7157643b913fdc75670f019fb911de6d}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1095-3795}
+      \field{journaltitle}{Physical Review B}
+      \field{month}{1}
+      \field{number}{4}
+      \field{title}{Molecular-dynamics simulation of thermal conductivity of silicon crystals}
+      \field{volume}{61}
+      \field{year}{2000}
+      \field{pages}{2651\bibrangedash 2656}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1103/physrevb.61.2651
+      \endverb
+      \verb{urlraw}
+      \verb http://dx.doi.org/10.1103/PhysRevB.61.2651
+      \endverb
+      \verb{url}
+      \verb http://dx.doi.org/10.1103/PhysRevB.61.2651
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

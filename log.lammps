@@ -1,0 +1,11 @@
+LAMMPS (22 Jul 2025 - Update 3)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread.
+  using 1 OpenMP thread(s) per MPI task
+units           real
+atom_style      charge
+boundary        p p p
+
+read_data       silica334.data
+ERROR: Cannot open file silica334.data: No such file or directory (src/debug/lammps/lammps-stable_22Jul2025_update3/src/read_data.cpp:380)
+Last input line: read_data silica334.data 
+                           ^^^^^^^^^^^^^^

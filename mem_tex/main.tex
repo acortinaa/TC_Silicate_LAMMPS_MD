@@ -1,0 +1,460 @@
+\documentclass{template}
+\addbibresource{bibliografia.bib}
+% \usetikzlibrary{arrows.meta}
+% \usetikzlibrary{babel,angles,quotes}
+\usepackage{pgfplots}
+% \pgfplotsset{compat=1.18}
+% \usetikzlibrary{external}
+% \tikzexternalize[prefix=figures/]
+\begin{document}
+
+\begin{titlepage}
+  \centering
+
+  \vspace*{1.5cm}
+
+  % Título del trabajo
+  {\Huge \bfseries Conductividad térmica de la sílice\\}
+  \vspace{.4cm}
+  % Tipo de trabajo
+  {\large Dinámica Molecular, Fenómenos de Transporte\\}
+  \vspace{0.2cm}
+  % Universidad
+  {\large Universidad Nacional de Educación a Distancia (UNED) \par}
+
+  \vspace{.8cm}
+  % Logo
+  \includegraphics[width=0.4\textwidth]{logo.jpeg}
+
+  \vspace{.6cm}
+  % Autor
+  {\large Autor: Álvaro Cortina Piedra \par}
+  % {\large Tutor: José Luis Castillo Gimeno \par}
+  \vspace{.4cm}
+  \rule{0.85\textwidth}{0.6pt}
+  \vspace{0.3cm}
+  \begin{center}
+    \begin{minipage}{0.88\textwidth}
+
+      \begin{center}
+        {\Large \textbf{Resumen}}\\[0.5em]
+
+      \end{center}
+
+      % \rule{\textwidth}{0.8pt}
+
+      \vspace{0.8em}
+
+      \small
+      \justifying
+      Este trabajo presenta un estudio de la conductividad térmica de la sílice cristalina mediante simulaciones de dinámica molecular clásica en condiciones de no equilibrio. El objetivo principal consiste en determinar la conductividad térmica macroscópica del material a partir de una descripción atomística, empleando el método de Müller--Plathe de dinámica molecular inversa no equilibrada (RNEMD). Las interacciones interatómicas se modelan mediante el potencial de van Beest, Kramer y van Santen (BKS), mientras que las interacciones electrostáticas de largo alcance se tratan mediante el algoritmo Particle--Particle Particle--Mesh (PPPM).\\
+
+      Tras la construcción y equilibrado de distintas superceldas periódicas, se impone un flujo de calor controlado mediante intercambios de momento lineal entre regiones seleccionadas del sistema. A partir de los perfiles de temperatura estacionarios obtenidos, se calculan los gradientes térmicos mediante ajustes lineales en las regiones dominadas por transporte difusivo, permitiendo determinar la conductividad térmica a través de la ley de Fourier. Se analiza además la influencia del tamaño de la supercelda sobre los resultados obtenidos y se estudian los efectos de tamaño finito asociados al transporte fonónico a escala nanométrica.\\
+
+      Los resultados muestran una dependencia significativa de la conductividad térmica con la longitud característica del sistema, compatible con la coexistencia de mecanismos de transporte difusivos y balísticos. Mediante una extrapolación al límite termodinámico basada en la formulación de Schelling, se obtiene una conductividad térmica de $k_{\infty}=4.69 \pm 0.87\ \mathrm{W,m^{-1}K^{-1}}$ y un camino libre medio efectivo de $\lambda=3.12 \pm 0.77\ \mathrm{nm}$. Asimismo, se identifican como principales fuentes de incertidumbre los efectos de tamaño finito, la discretización espacial utilizada para el cálculo de los gradientes térmicos y las limitaciones inherentes al potencial interatómico empleado.\\
+
+      En conjunto, el trabajo demuestra la capacidad de la dinámica molecular para reproducir los mecanismos fundamentales del transporte térmico en materiales dieléctricos y pone de manifiesto la importancia de la extrapolación a tamaño infinito para obtener propiedades de transporte representativas del comportamiento macroscópico del material.
+    \end{minipage}
+  \end{center}
+  % Fecha
+  % {\large \today \par}
+  % Línea inferior
+  \vfill
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introducción}
+Desde sus primeras implementaciones, los métodos de Dinámica Molecular (MD) han sido de gran ayuda para calcular, mediante simulación computacional, observables estadísticos de un sistema de interés. Estos métodos no solo sirven como una solución \textit{a priori} menos costosa que el trabajo propiamente experimental, sino que ofrecen la posibilidad de llevar a cabo experimentos bajo condiciones extremas de temperatura y presión que, de otro modo, hubiesen sido imposibles de llevar a cabo \cite{AT2}. Esto ofrece la posibilidad de realizar simulaciones en entornos que no son fácilmente accesibles para el ser humano, como el plasma del medio estelar o el interior de reactores nucleares.
+
+En este trabajo, se estudiará algo más tangible, pero de igual o mayor relevancia, como es la derivación de la conductividad térmica de un material a partir de su estructura cristalina. En este caso, el material de estudio será el dióxido de silicio ($SiO_2$), un compuesto que constituye un pilar fundamental en campos que abarcan desde la geofísica hasta la microelectrónica contemporánea. La sílice presenta un polimorfismo complejo cuya unidad estructural básica, el tetraedro de $[SiO_4]^{4-}$, determina de manera crítica sus propiedades macroscópicas. En los materiales aislantes y semiconductores como el que aquí nos ocupa, el transporte de calor está mediado predominantemente por la propagación de fonones a través de la red cristalina, por lo que su descripción teórica exige un conocimiento preciso de las correlaciones atómicas y de la estabilidad vibracional del sistema.
+
+Para abordar esta caracterización mediante dinámica molecular, se emplea un modelo de campo de fuerzas de dos cuerpos que combina el potencial de Buckingham para describir las interacciones de corto alcance con un tratamiento riguroso de las fuerzas culombianas de largo alcance. Estas últimas se evalúan mediante el método Particle-Particle Particle-Mesh (PPPM), una técnica de sumación de Ewald optimizada que permite alcanzar una alta precisión computacional en el cálculo de las energías electrostáticas. La elección de este formalismo es esencial para capturar la naturaleza iónico-covalente de los enlaces silicio-oxígeno, asegurando que el sistema mantenga la cohesión y la topología adecuadas durante las etapas de integración temporal.
+
+
+El núcleo del presente estudio se divide en dos fases fundamentales. La primera fase consiste en la validación de la estabilidad estructural y el equilibrio termodinámico del sistema en el ensamble canónico ($NVT$). Para ello, se monitoriza la evolución de observables como la energía interna y la temperatura, y se analiza la función de distribución radial (RDF) con el fin de verificar que las distancias interatómicas de equilibrio concuerdan con los datos experimentales y teóricos disponibles para la sílice. Una vez consolidada esta base estructural, la segunda fase del trabajo se orienta hacia la obtención de las propiedades de transporte, empleando el método de Müller--Plathe (o rNEMD). Mediante el análisis de las fluctuaciones en el equilibrio y el estudio de la respuesta del sistema, se pretende evaluar la convergencia de la conductividad térmica (TC) en función del grosor de la película delgada del material formada, demostrando así la capacidad de la simulación molecular para conectar la arquitectura atómica en la escala de los ángstroms con el comportamiento térmico macroscópico del material.
+
+\section{Fundamento teórico e implementación}
+\subsection{Obtención de la conductividad térmica}
+La transferencia de calor en sólidos dieléctricos está dominada por el transporte fonónico a través de la red, que cuantifica la energía asociada con las vibraciones de la misma. No obstante, la obtención de la conductividad térmica (TC) de los materiales de estudio se convierte en un procedimiento complejo que requiere de numerosas simplificaciones y consideraciones sobre las técnicas de análisis existentes, además de las intricaciones del paso de un análisis en el espacio de fonones al espacio de la estructura física del material \cite{McGaughey2004}.
+
+La teoría cinética de los gases aplicada al estado sólido brinda la siguiente ecuación para la conductividad térmica $k$:
+\begin{equation}
+  k  = \frac{1}{3} \rho \sum_{i} c_{v,i} u_i \Lambda _i 
+  = \frac{1}{3} \sum_i c_{v,i} u_i^2 \tau_{K,i},
+  \label{eq:k_TC}
+\end{equation}
+donde el sumatorio abarca los $3N$ modos fonónicos normales del sistema, siendo $N$ el número total de átomos, $\rho $ la densidad, y $c_{v,i},\ u_i,\ \Lambda_i \text{ y } \tau _{K,i}$ son el calor específico, la velocidad fonónica, el recorrido libre medio fonónico y el tiempo de relajación cinético teórico de los fonones, respectivamente \cite{McGaughey2004}. La cantidad de estos parámetros hace que su determinación cuantitativa sea una tarea complicada.
+
+Si se integra la ecuación \eqref{eq:k_TC} sobre todo el espacio fonónico, se obtiene la expresión para la conductividad térmica $k$:
+\begin{equation}
+  k = \frac{1}{3} \rho c_v u \Lambda = \frac{1}{3} \rho c_v u^2 \tau _K,
+  \label{eq:k_TC_integrated}
+\end{equation}
+habiendo transformado las anteriores variables indexadas ahora a valores medios. El valor del \textit{bulk} define el calor específico del material, mientras que se suele considerar un valor medio de la velocidad del sonido en el material como la velocidad fonónica.
+
+No obstante, los métodos simulación mediante MD ofrecen una vía alternativa en la cual solo se consideran como variables de entrada la estructura atómica del material y un potencial interatómico que reproduzca adecuadamente el comportamiento esperado por los átomos que componen la red. A partir de estas variables, se computan las trayectorias y momentos de cada átomo del sistema a partir de la segunda ley de Newton. Para la obtención de observables como la conductividad térmica, surgen distintos métodos caracterizados por su aplicabilidad al sistema en cuestión. Los principales empleados son el método de Green--Kubo (un método de equilibración), métodos NEMD (\textit{Non--Equilibrium Molecular Dynamics}), que pueden implementar el transporte térmico bien mediante regiones termostadas que cumplen la ley de Fourier o bien mediante una potencia impuesta en el sistema que fracciona el espacio en regiones y substrae y añade una cantidad conocida de energía por unidad de tiempo a dichas secciones; y el método de Müller--Plathe (o \textit{reverse} NEMD) imponiendo un flujo de calor mediante el intercambio de energía cinética entre capas del sistema.
+
+\subsection{Método de Green--Kubo}
+En este trabajo, inicialmente se valoró emplear el primero de ellos: el método de Green--Kubo (GK). Para fundamentar este método con rigor estadístico, resulta conveniente introducir el concepto de conductividad térmica espectral. Debido al movimiento atómico, las magnitudes locales como el flujo de calor $\mathbf{q}_0(\mathbf{r},t)$ y la energía $E_0(\mathbf{r},t)$ fluctúan continuamente en torno a sus valores medios de equilibrio. Si en el sistema se crea una falta de homogeneidad microscópica de la temperatura $\delta T(\mathbf{r},t)$ superpuesta a las fluctuaciones de la temperatura de equilibrio $T_0$, se induce una desviación en la energía media que causa un flujo de calor instantáneo. Como consecuencia del teorema de fluctuación-disipación, esta respuesta se formula a través de la expresión espectral de Green-Kubo \cite{Volz2000}:
+\begin{equation}
+  \lambda (\mathbf{k}, \omega) = \frac{V}{3 k_B T_0^2} \int_0^{\infty} \langle \mathbf{q}_0(\mathbf{k},0) \cdot \mathbf{q}_0(\mathbf{k},t) \rangle e^{i\omega t} dt,
+  \label{eq:spectral_gk}
+\end{equation}
+donde $\omega$ y $\mathbf{k}$ son la frecuencia y el vector de onda de la perturbación térmica externa. 
+
+Al establecer los límites del vector de onda $\mathbf{k}$ y la frecuencia $\omega$ a cero, esta expresión general se reduce directamente a la fórmula estática. En este método (el implementado macroscópicamente en LAMMPS), la TC se obtiene mediante las fluctuaciones del vector de corriente de calor $\mathbf{q}$ del sistema. En concreto, cuantifica el tiempo que tardan dichas fluctuaciones en disiparse:
+\begin{equation}
+  k = \frac{1}{k_B T^2 V}  \int _0 ^{\infty} \frac{\langle \mathbf{q} (t) \cdot\mathbf{q}(0)\rangle}{3}dt,
+  \label{eq:thermal_dissipation}
+\end{equation}
+siendo $V$ el volumen de la celda de simulación, $t$ el tiempo y $\langle \mathbf{q} (t) \cdot\mathbf{q}(0)\rangle$ la función de autocorrelación de la corriente de calor (HCACF). La conductividad térmica está relacionada con la integral de HCACF y depende directamente del recorrido libre medio fonónico: en sólidos amorfos, este recorrido es pequeño y las fluctuaciones térmicas son por tanto amortiguadas, lo cual conduce a una conductividad térmica baja \cite{Huang2009, McGaughey2004}. No obstante, para materiales con una cierta isotropía, el valor de la integral es grande, dando lugar a un valor mayor de la conductividad térmica.
+
+De forma práctica, el vector de corriente térmica se puede definir como:
+\begin{equation}
+  \mathbf{q} = \sum_i E_i \mathbf{v_i} + \frac{1}{2}\sum_{i,j}(\mathbf{F}_{ij}\cdot \mathbf{v_i}) \mathbf{r_{ij}},
+  \label{eq:thermal_current_practice}
+\end{equation}
+siendo $E$ y $\mathbf{r}$ la energía y vector de posición de una determinada partícula, respectivamente, que componen la parte de la expresión ligada al comportamiento dominante en fluidos; $\mathbf{v}$, $\mathbf{r}_{ij}$, $\mathbf{F}_{ij}$ el vector velocidad, la separación entre partículas $i,\ j$ y la fuerza entre las mismas, siendo esta parte la dominante en sólidos \cite{Volz2000}.
+
+El cálculo de la conductividad térmica se puede realizar mediante un script de post-procesado desarrollado en \texttt{Python}, utilizando la función \texttt{cumulative\_trapezoid} de la librería científica \texttt{SciPy} (módulo \texttt{scipy.integrate}), aplicado a la ecuación \eqref{eq:thermal_dissipation}. Este método numérico aproxima la integral de la función de autocorrelación del flujo de calor (HCACF) mediante la regla del trapezoide de forma acumulativa, permitiendo monitorizar la convergencia de $k$ en función del tiempo de correlación. El algoritmo procesa los datos del archivo de salida generado por nuestro \textit{script} de LAMMPS, realizando un promedio aritmético de las autocorrelaciones en las direcciones $x, y, z$ para filtrar el ruido estadístico y asumir la isotropía del silicato. Posteriormente, se aplica un factor de escala que integra la constante de Boltzmann ($k_B = 1.987 \times 10^{-3}$~kcal/mol$\cdot$K), la temperatura nominal del sistema y el volumen de la supercelda calculado a partir del parámetro de red del cristal. El factor de conversión $694.43$ es fundamental para transformar las unidades \texttt{real} de LAMMPS a las unidades de conductividad térmica del Sistema Internacional ($W/m\cdot K$), asegurando que el valor final $k_{final}$ represente la capacidad de transporte térmico del sistema en el equilibrio.
+
+\subsection{Método Müller--Plathe}
+
+No obstante, a pesar del sólido fundamento teórico del método de Green--Kubo y de su formulación rigurosa a partir del teorema de fluctuación--disipación, su aplicación práctica presenta importantes limitaciones computacionales, especialmente en sistemas dieléctricos como el $SiO_2$. En este tipo de materiales, las fluctuaciones instantáneas del flujo de calor presentan amplitudes elevadas y tiempos de correlación relativamente largos, lo que provoca una convergencia extremadamente lenta de la integral de la HCACF definida en la ecuación \eqref{eq:thermal_dissipation}. Como consecuencia, la obtención de valores estadísticamente fiables de la conductividad térmica requiere trayectorias moleculares muy extensas y múltiples simulaciones independientes para reducir el ruido numérico inherente al método.
+
+Durante la fase inicial de este trabajo se implementó el formalismo de Green--Kubo en LAMMPS mediante el cálculo explícito del flujo de calor microscópico y su autocorrelación temporal. Sin embargo, se observó que incluso para tiempos de simulación elevados la integral acumulativa de la HCACF mostraba oscilaciones persistentes y una convergencia insuficiente, particularmente acusada en superceldas relativamente pequeñas. Este comportamiento es característico de la sensibilidad del método de equilibrio frente al tamaño finito del sistema y frente a las fluctuaciones estadísticas del flujo térmico instantáneo \cite{McGaughey2004}. La necesidad de aumentar significativamente tanto la longitud temporal de las trayectorias como el tamaño espacial de las superceldas suponía un coste computacional incompatible con los recursos disponibles para el presente estudio.
+
+Por este motivo, finalmente se optó por emplear el método de Müller--Plathe, también conocido como \textit{reverse Non--Equilibrium Molecular Dynamics} (rNEMD), originalmente propuesto en el artículo de Florian Müller-Plathe \textit{et. al} \cite{MullerPlathe1997}. Este formalismo pertenece a la familia de métodos NEMD, aunque presenta la particularidad de imponer directamente un flujo de calor artificial sobre el sistema, permitiendo obtener la conductividad térmica a partir de la respuesta térmica estacionaria del material. En contraste con Green--Kubo, el método rNEMD no depende de las fluctuaciones espontáneas del flujo térmico en equilibrio, sino que genera una corriente de calor controlada mediante intercambios cinéticos entre regiones espaciales del sistema.
+
+La idea fundamental del método consiste en dividir la supercelda periódica en múltiples capas ortogonales a una dirección espacial determinada, en este caso el eje $z$. Una vez alcanzado el equilibrio térmico del sistema mediante dinámica molecular convencional en el ensamble canónico ($NVT$), se elimina el termostato y la evolución temporal pasa a realizarse en el ensamble microcanónico ($NVE$), garantizando la conservación global de la energía. Posteriormente, el algoritmo intercambia periódicamente las velocidades de dos átomos pertenecientes a regiones espaciales distintas: el átomo más energético cinéticamente de una capa ``fría'' y el átomo menos energético de una capa ``caliente''. Este procedimiento transfiere energía cinética desde una región hacia otra, induciendo artificialmente un flujo neto de calor en dirección opuesta al gradiente térmico que emerge de manera natural en el sistema.
+
+La ventaja principal de este procedimiento radica en que el flujo térmico queda controlado explícitamente por el algoritmo de intercambio, mientras que el gradiente de temperatura surge como respuesta dinámica del sistema. Tras un tiempo suficientemente largo, el material alcanza un estado estacionario caracterizado por un perfil de temperatura aproximadamente lineal a lo largo de la dirección de transporte. En este régimen estacionario, la conductividad térmica puede obtenerse directamente a partir de la ley macroscópica de Fourier:
+\begin{equation}
+  \mathbf{J} = -k \nabla T,
+  \label{eq:fourier_law}
+\end{equation}
+donde $\mathbf{J}$ representa el flujo de calor impuesto por el algoritmo y $\nabla T$ el gradiente térmico obtenido mediante ajuste lineal del perfil de temperaturas promedio. Reordenando la expresión anterior, la conductividad térmica queda:
+\begin{equation}
+  k = -\frac{J}{dT/dz},
+  \label{eq:rnemd_k}
+\end{equation}
+siendo $J$ el módulo del flujo de calor impuesto y $dT/dz$ el gradiente térmico a lo largo del eje de transporte.
+
+En la implementación concreta realizada en LAMMPS, el flujo térmico se genera mediante la instrucción \texttt{fix thermal/conductivity}, la cual automatiza el intercambio periódico de velocidades entre capas espaciales del sistema. Para obtener el perfil de temperaturas se emplea simultáneamente el comando \texttt{compute chunk/atom}, que discretiza espacialmente la supercelda en subconjuntos ortogonales al eje $z$, junto con \texttt{fix ave/chunk}, encargado de promediar temporalmente la temperatura de cada región espacial. El perfil térmico resultante se almacena en el archivo de salida \texttt{temp\_profile.dat}, mientras que la energía acumulada transferida por el algoritmo queda registrada mediante la magnitud \texttt{f\_MP} en el archivo de salida termodinámico.
+
+A diferencia del método de Green--Kubo, el procedimiento de Müller--Plathe presenta una convergencia significativamente más rápida para sistemas sólidos y permite obtener valores razonables de conductividad térmica mediante simulaciones moleculares considerablemente más cortas. Aunque el flujo de calor impuesto artificialmente hace que la interpretación microscópica del método sea menos directa desde el punto de vista del equilibrio estadístico, el formalismo reproduce correctamente el transporte difusivo de energía y constituye uno de los métodos NEMD más robustos y extendidos para el cálculo de conductividades térmicas en materiales dieléctricos y sistemas parcialmente amorfos \cite{MullerPlathe1997}. En definitiva, este método representa un compromiso adecuado entre rigor físico, estabilidad numérica y coste computacional para el estudio del transporte térmico en superceldas de $SiO_2$.
+
+\subsection{Potencial interatómico}
+Para la correcta modelización de nuestro sistema de $SiO_2$, es necesaria una adecuada elección del potencial interatómico que rige las ecuaciones de movimiento de los átomos constituyentes y que dirige el algoritmo de Verlet. El potencial considerado para las interacciones de los tres distintos pares de interacciones entre átomos $i,\ j$ es el siguiente \cite{vanBeest1990}:
+\begin{equation}
+  \Phi_{ij} = \frac{q_iq_j}{r_{ij}} + 
+  A_{ij} \exp\{-b_{ij}r_{ij}\} - \frac{c_{ij}}{r_{ij}^6},
+  \label{eq:vanBeest_Potential}
+\end{equation}
+siendo $\Phi_{ij}$ dicha interacción, que consiste en un término relacionado con la interacción electrostática de Coulomb y una interacción covalente de rango corto. Este potencial recibe el nombre de potencial BKS debido al acrónimo de los apellidos de los tres autores del artículo \cite{vanBeest1990} de 1990, que versa sobre campos de fuerza para silicatos y aluminofosfatos basados en cálculos \textit{ab initio}. Es importante mencionar que las interacciones a rango corto que considera dicho potencial son las duplas Si--O enlazadas, O--O no--enlazadas. El par Si--Si no está considerado explícitamente en el término de Buckingham debido a que la repulsión electrostática entre los cationes de silicio es suficientemente intensa como para impedir un acercamiento excesivo que requiera una corrección de corto alcance adicional. Al omitir el término de Buckingham para el par Si--Si, el potencial BKS simplifica el cálculo computacional sin comprometer la integridad estructural de la red de sílice, manteniendo la coordinación tetraédrica característica de los polimorfos del dióxido de silicio.
+
+La implementación de este formalismo en el código LAMMPS exige una atención especial al tratamiento de las interacciones de largo alcance. Dado que el término de Coulomb en la ecuación \eqref{eq:vanBeest_Potential} decae lentamente con la distancia como $r^{-1}$, la suma directa en el espacio real resultaría computacionalmente ineficiente y propensa a errores de convergencia. Por ello, se suele recurrir al método de sumación de Ewald o a su variante más optimizada, el algoritmo Particle-Particle Particle-Mesh (PPPM), el cual divide la interacción electrostática en una componente de corto alcance calculada en el espacio real y una componente de largo alcance resuelta en el espacio de Fourier.
+
+De igual modo, es imperativo reconocer una limitación intrínseca del potencial BKS durante la integración de las ecuaciones de movimiento mediante el algoritmo de Verlet. Debido a la naturaleza del término atractivo de dispersión $-c_{ij}/r_{ij}^6$, el potencial presenta una divergencia hacia $-\infty$ cuando la distancia interatómica tiende a cero, un fenómeno conocido como ``catástrofe de Buckingham''. En simulaciones a altas temperaturas o presiones elevadas, los átomos pueden superar la barrera de repulsión de Born--Mayer y quedar atrapados en este pozo de potencial artificialmente profundo. Para mitigar este riesgo en LAMMPS, resulta habitual añadir un potencial de repulsión de corto alcance adicional, como un término de tipo $r^{-12}$ o un ajuste polinomial, que garantice la estabilidad numérica del sistema frente a colisiones frontales imprevistas entre los núcleos atómicos.
+
+\begin{equation}
+  \begin{aligned}
+    & \text{Implementación en LAMMPS:} \\
+    & \begin{cases} 
+      \texttt{pair\_style buck/coul/long 10.0} \\
+      \texttt{kspace\_style pppm 1.0e-4} 
+    \end{cases} \\
+    & \text{Relación con el potencial BKS:} \\
+    & \Phi_{ij}(r_{ij}) = \underbrace{A_{ij} \exp(-b_{ij} r_{ij}) - \frac{c_{ij}}{r_{ij}^6}}_{\text{Corte en } 10.0\,\text{\AA}} + \underbrace{\frac{q_i q_j}{r_{ij}}}_{\text{PPPM (Long Range)}}
+  \end{aligned}
+  \label{eq:lammps_implementation}
+\end{equation}
+
+La transferencia del modelo analítico al entorno de simulación se realiza mediante la directiva \eqref{eq:lammps_implementation} \texttt{pair\_style buck/coul/long}, la cual trunca las interacciones de Buckingham y la componente de corto alcance de Coulomb a un radio de $10.0$~\AA. Los parámetros $A_{ij},\ b_{ij},\ c_{ij}$ impuestos en la ecuación 
+\eqref{eq:lammps_implementation} no se obtienen exclusivamente a partir de cálculos sobre clústeres moleculares aislados. Siguiendo el procedimiento original de van Beest \textit{et al.}~\cite{vanBeest1990}, dichos parámetros se determinaron mediante un ajuste iterativo sobre datos \textit{ab initio}, combinando información tanto de sistemas moleculares como de propiedades del material en fase condensada. En particular, además de reproducir las superficies de energía obtenidas para clústeres de $\mathrm{SiO_2}$, el potencial fue optimizado para describir correctamente propiedades macroscópicas del sólido, tales como las constantes elásticas y los parámetros de red de la celda unidad. Este procedimiento de ajuste multivariable permitió obtener un conjunto de parámetros capaz de representar simultáneamente las interacciones locales y el comportamiento estructural del material en volumen (\textit{bulk}).
+
+Por otro lado, dada la naturaleza de largo alcance de las interacciones electrostáticas en el $SiO_2$, se emplea el estilo \texttt{kspace\_style pppm} para resolver la suma de Ewald en el espacio recíproco con una precisión de $10^{-4}$, asegurando que el campo de fuerzas sea consistente con el sistema de unidades \texttt{real} (kcal/mol para energía y \AA\ para distancia). Esta configuración asegura que el algoritmo de Verlet conserve la energía total del sistema durante la integración de las trayectorias atómicas.
+
+
+\begin{table}[ht]
+  \centering
+  \renewcommand{\arraystretch}{1.5}
+  \setlength{\tabcolsep}{8pt}
+  \begin{tabular}{cccccc}
+    \hline\hline
+    \textbf{Tipo i} & \textbf{Tipo j} & \textbf{Interacción} & 
+    \boldmath$A_{ij}$ (eV) & 
+    \boldmath$b_{ij}$ ($\si{\angstrom^{-1}}$) & 
+    \boldmath$c_{ij}$ ($\si{\electronvolt\angstrom^{6}}$) \\
+    \hline
+    1 & 1 & O--O   & 31976.23  & 0.3623 & 4035.73 \\
+    1 & 2 & O--Si  & 415152.0  & 0.2052 & 3079.13 \\
+    2 & 2 & Si--Si & 0.0       & 1.0000 & 0.0 \\
+    \hline\hline
+  \end{tabular}
+  \caption{Parámetros de interacción utilizados en LAMMPS para el sistema de $\mathrm{SiO_2}$ atendiendo a la ecuación \eqref{eq:lammps_implementation}. El tipo 1 corresponde al oxígeno (O) y el tipo 2 al silicio (Si). Valores obtenidos del artículo \cite{vanBeest1990}.}
+  \label{tab:paircoeff_sio2}
+\end{table}
+
+\section{Resultados, análisis y discusión}
+Para realizar las simulaciones de MD, se construye el dominio de simulación a partir de celdas unidad, representadas en la Figura \ref{fig:render_unitcell_crystal}. Se trata de una celda cúbica formada a partir de la transformación de la celda unidad trigonal propia con simetría P3. La transformación afín mantiene la densidad propia del compuesto de $\rho = 2211.3646~\text{kg}\cdot\text{m}^{-3}$ --- con longitud de celda unidad de $\ell=7.12$~\AA\ --- similar a la empleada en el artículo de Z. Huang \cite{Huang2009}, que emplea una celda con densidad de $2180~\text{kg}\cdot\text{m}^{-3}$ y longitud de celda unidad de $7.16$~\AA.
+
+A partir de esta geometría fundamental, se han generado superceldas con dimensiones $3 \times 3 \times n$, donde el parámetro $n$ define el espesor del dominio en la dirección del transporte térmico (en este caso, el eje de coordenadas $z$), permitiendo evaluar la dependencia de la conductividad térmica con el tamaño del sistema. Las condiciones periódicas sobre las tres direcciones ortogonales del espacio permiten a la energía fluir a través de los límites mientras se conserva la energía y el momento del sistema. Tras una fase de equilibración inicial en el ensamble canónico (NVT) para relajar las tensiones internas a la temperatura de $300$~K, se procedió a la fase de producción en el ensamble microcanónico (NVE). Se eligió esta temperatura objetivo por ser un valor de ``temperatura ambiente'' representativo que refleja un comportamiento del material en condiciones usuales.
+
+\begin{figure}[hbtp]
+  \begin{center}
+    \includegraphics[width=0.6\textwidth]{figures/render_unitcell_crystal_ortho.png}
+  \end{center}
+  \caption{Una celda unidad del sistema de $SiO_2$ simulado, con 24 átomos, 8 átomos de silicio (color blanco) y 16 átomos de oxígeno (color rojo). Se presentan los enlaces a primeros vecinos en pares Si--O.}\label{fig:render_unitcell_crystal}
+\end{figure}
+
+
+\subsection{Estabilización térmica y energética. Funciones de distribución radial}
+La Figura \ref{fig:estabilizacion_termo} representa el proceso de estabilización térmica y energética del sistema de dimensiones $3\times 3\times 8$ (espesor $5.7\ \mathrm{nm}$) en función de los pasos de la simulación. Se grafica (Figura~\ref{fig:estabilizacion_termo}) a partir del punto de mayores fluctuaciones en torno a la temperatura objetivo de $T=300\ K$, evitando mostrar la rampa térmica, menos representativa para el estudio, y mostrando la relajación del sistema hasta alcanzar el estado metaestable. Este proceso, por tanto, representa las etapas de termalización impuestas en el sólido. Inicialmente, tras la primera etapa de minimización energética, las velocidades atómicas se asignan mediante una distribución gaussiana correspondiente a una temperatura muy baja ($T=1\ \mathrm{K}$). A continuación, el sistema evoluciona bajo distintos regímenes dinámicos destinados a eliminar tensiones residuales y alcanzar un estado estacionario térmicamente equilibrado antes de aplicar el método de Müller--Plathe. La Figura \ref{fig:estabilizacion_termo} solo muestra, por cuestiones de claridad, las fluctuaciones alrededor de la temperatura objetivo de $T = 300\ K$ impuesta para todo resultado de este estudio, temperatura que se alcanza rápidamente, es decir, en pocos pasos de la simulación ($\sim 2.0\times 10^5$).
+
+A continuación, se detallan las distintas fases impuestas para alcanzar la temperatura objetivo. En una primera etapa se emplea un integrador \textit{NVE} con limitación de desplazamientos atómicos (\texttt{nve/limit}), lo que permite relajar configuraciones localmente inestables evitando movimientos excesivos asociados a fuerzas elevadas. Posteriormente, el sistema se somete a dos rampas térmicas sucesivas mediante un termostato \textit{NVT}: una primera desde $1\ \mathrm{K}$ hasta $50\ \mathrm{K}$, y una segunda desde $50\ \mathrm{K}$ hasta $300\ \mathrm{K}$. Estas etapas permiten incrementar gradualmente la energía cinética del sistema minimizando la aparición de inestabilidades numéricas y evitando choques térmicos artificiales.
+
+Durante las etapas previas de equilibrado, así como en la fase inicial de establecimiento del régimen estacionario, la integración temporal de las ecuaciones de movimiento se realiza mediante el comando \texttt{fix nvt}, que combina un integrador de tipo velocity-Verlet con un termostato de Nosé--Hoover. Este algoritmo permite generar trayectorias compatibles con el ensamble canónico ($NVT$), caracterizado por un número constante de partículas, volumen constante y temperatura constante \cite{FrenkelSmit2002}.
+
+La formulación original propuesta por Nosé introduce un grado de libertad adicional asociado a un reservorio térmico ficticio capaz de intercambiar energía con el sistema. Posteriormente, Hoover reformuló las ecuaciones en una forma más adecuada para su implementación numérica, obteniendo un conjunto de ecuaciones de movimiento extendidas donde la dinámica de las partículas queda acoplada a una variable termostática adicional. En esta formulación, las ecuaciones de movimiento pueden escribirse como
+
+\begin{equation}
+\frac{d\mathbf{r}_i}{dt}=\frac{\mathbf{p}_i}{m_i},
+\end{equation}
+
+\begin{equation}
+\frac{d\mathbf{p}_i}{dt}=\mathbf{F}_i-\zeta \mathbf{p}_i,
+\end{equation}
+
+\begin{equation}
+\frac{d\zeta}{dt}=
+\frac{1}{Q}
+\left(
+\sum_i \frac{\mathbf{p}_i^2}{m_i}
+-gk_BT_0
+\right),
+\end{equation}
+
+donde $\zeta$ representa la variable dinámica asociada al termostato, $\mathbf{F_i}$ el vector de fuerzas externas, $Q$ es la masa ficticia del reservorio térmico, $g$ el número efectivo de grados de libertad y $T_0$ la temperatura objetivo. La cantidad $\zeta$ actúa como un coeficiente de fricción dinámico que evoluciona de forma autónoma durante la simulación. Cuando la energía cinética instantánea supera el valor correspondiente a la temperatura objetivo, $\zeta$ adopta valores positivos y reduce progresivamente las velocidades de las partículas. De forma análoga, cuando la temperatura instantánea cae por debajo del valor deseado, $\zeta$ se vuelve negativa e introduce energía cinética en el sistema.
+
+A diferencia de los métodos basados en reescalados periódicos de velocidad, el termostato de Nosé--Hoover mantiene una evolución continua y determinista de la dinámica microscópica, lo cual resulta especialmente importante en simulaciones destinadas al estudio de propiedades de transporte, ya que minimiza las perturbaciones artificiales sobre las correlaciones temporales del sistema. Desde un punto de vista estadístico, el método permite que la distribución de velocidades converja hacia la distribución de Maxwell--Boltzmann correspondiente a la temperatura objetivo, garantizando el correcto muestreo del ensamble canónico \cite{AT2}.
+
+Internamente, el comando \texttt{fix nvt} de LAMMPS implementa una versión reversible  del algoritmo de Nosé--Hoover basada en una descomposición operatorial del integrador velocity-Verlet. En cada paso temporal se actualizan secuencialmente las variables termostáticas, las velocidades, las posiciones y las fuerzas interatómicas, preservando en todo caso la estabilidad numérica incluso en simulaciones de larga duración. Las versiones modernas de LAMMPS incorporan además cadenas de termostatos de Nosé--Hoover (\textit{Nosé--Hoover chains}), lo que mejora la ergodicidad del sistema y favorece el intercambio de energía entre el reservorio térmico y los distintos modos vibracionales presentes en la red cristalina.
+
+La intensidad del acoplamiento entre el sistema y el reservorio térmico viene determinada por el parámetro de amortiguamiento especificado en el comando \texttt{fix nvt}. Valores excesivamente pequeños fuerzan una relajación térmica artificialmente rápida, alterando la dinámica microscópica del sistema, mientras que valores demasiado elevados reducen la eficacia del control térmico y prolongan innecesariamente el tiempo de equilibrado. La elección realizada en este trabajo busca mantener un compromiso adecuado entre estabilidad numérica, eficiencia computacional (aplicada al caso práctico considerado, dado que un mayor número de partículas simuladas podría beneficiarse de otra parametrización) y fidelidad física de la dinámica simulada.
+
+Volviendo a los resultados obtenidos, una vez alcanzada la temperatura objetivo, el sistema se mantiene a $300\ \mathrm{K}$ mediante dinámica \textit{NVT} durante un intervalo prolongado de simulación. Durante esta fase se observa la convergencia simultánea de la temperatura instantánea y de la energía total del sistema hacia valores estacionarios con fluctuaciones acotadas alrededor de sus medias temporales. Dichas oscilaciones son consecuencia natural de la naturaleza estadística del ensamble canónico y constituyen una señal de equilibrio térmico adecuado (véase Figura \ref{fig:estabilizacion_termo}).
+
+La estabilización de la energía potencial indica además que la red ha alcanzado una configuración estructural metastable compatible con la temperatura impuesta. Nótese que dicha estabilización surge de forma brusca en torno al paso $6.0\times 10^5$ de la simulación, momento en el cual la energía total se mantiene aproximadamente constante con un valor de $E_{total}^{estab.} \simeq -7.6925\cdot 10^5 \text{ kcal/mol}$. De igual forma, a partir de este punto, la temperatura reduce sus fluctuaciones y oscila, con menor frecuencia, en torno al valor objetivo de $300\ K$. Las fluctuaciones en temperatura mostradas son consecuencia directa de la estadística del problema. Aunque se muestren fluctuaciones bruscas superiores incluso a los $10\ K$ con respecto a la temperatura objetivo, el compromiso entre la conservación de la energía y la oscilación térmica en torno a los $300\ K$ es suficiente para considerar al sistema como estable y listo para una etapa de producción de observables. La estabilización resulta esencial antes de iniciar la simulación de transporte térmico fuera del equilibrio, ya que asegura que el gradiente térmico posterior sea consecuencia exclusiva del flujo de calor inducido artificialmente y no de procesos transitorios de relajación estructural o energética.
+
+
+\begin{figure}[H]
+  \begin{center}
+    \includegraphics[width=0.70\textwidth]{figures/thermo_stabilization.pdf}
+  \end{center}
+  \caption{Evolución temporal de la temperatura (K) y la energía total (kcal/mol) durante las etapas de equilibrado y producción en el caso de la supercelda $3 \times 3 \times 8  $. Se observa la convergencia del sistema hacia el estado de equilibrio térmico y la estabilidad energética bajo el ensamble NVT.}\label{fig:estabilizacion_termo}
+\end{figure}
+
+
+
+Por otro lado, la validación estructural del sólido equilibrado se realizó mediante el cálculo de las funciones de distribución radial \(g(r)\), mostradas en la Figura \ref{fig:rdf_analisis}. Estas funciones proporcionan información estadística sobre la probabilidad de encontrar un átomo a una distancia \(r\) de otro átomo de referencia. En sistemas amorfos -- aunque en sistemas cristalinos isótropos es igualmente importante -- el análisis de \(g(r)\) constituye una herramienta fundamental para caracterizar el orden local y verificar la correcta formación de la red atómica. Si bien garantizar la correcta estabilización del sistema debe ser el objetivo inicial de toda práctica de producción de observables mediante MD, esta estabilización debe reflejar adecuadamente la física del problema y estar en acuerdo con las observaciones, teóricas o experimental, que busque representar. Para esto son especialmente útiles las funciones de distribución radial.
+
+Estas funciones se obtienen a partir de las configuraciones atómicas generadas durante la etapa de equilibración mediante un procedimiento de histogramado de distancias interatómicas. Para cada átomo de referencia de una especie dada, se contabiliza el número de vecinos pertenecientes a una segunda especie situados a una distancia comprendida entre $r$ y $r+\Delta r$. Repitiendo este proceso para todos los átomos y para un conjunto suficientemente grande de configuraciones temporales, se construye una distribución estadística de separaciones interatómicas.
+
+
+Formalmente, la función de distribución radial se define como
+
+\begin{equation}
+  g_{\alpha\beta}(r)=
+  \frac{1}{4\pi r^2 \rho_\beta}
+  \left\langle
+    \frac{dN_{\alpha\beta}(r)}{dr}
+  \right\rangle,
+\end{equation}
+
+donde $dN_{\alpha\beta}(r)$ representa el número medio de átomos de tipo $\beta$ contenidos en una capa esférica de radio $r$ y espesor $dr$ alrededor de un átomo de tipo $\alpha$, mientras que $\rho_\beta$ es la densidad numérica de la especie considerada. La normalización mediante el factor $4\pi r^2\rho_\beta$ permite comparar la distribución observada con la que presentaría un sistema completamente desordenado de igual densidad.
+
+Desde un punto de vista físico, $g(r)$ puede interpretarse como la probabilidad relativa de encontrar un átomo a una distancia $r$ respecto a la probabilidad correspondiente a una distribución espacial aleatoria. Así, valores $g(r)>1$ indican distancias favorecidas estructuralmente, mientras que valores cercanos a cero reflejan regiones espacialmente prohibidas debido a la repulsión interatómica de corto alcance. En el límite de grandes distancias, la función converge hacia la unidad cuando desaparecen las correlaciones estructurales.
+
+En LAMMPS, basta con usar la función interna \texttt{compute rdf} que agrupa este procedimiento entre pares de especies seleccionadas. Para cada capa comprendida entre $r$ y $r + \Delta r$, el algoritmo contabiliza el número de pares atómicos presentes y normaliza posteriormente dicha cantidad respecto al volumen de la esfera considerada y de la densidad media del sistema.
+
+El primer pico de la función \(g_{Si-O}(r)\) aparece en torno a \(1.61\ \si{\angstrom}\) \cite{Pamungkas2011}, en excelente concordancia con la longitud típica del enlace Si--O en sílice amorfa y cristalina. Este resultado confirma la formación correcta de tetraedros \([SiO_4]^{4-}\), que constituyen la unidad estructural básica de la red.
+
+En el caso de \(g_{O-O}(r)\), el primer máximo se sitúa aproximadamente en \(2.63\ \si{\angstrom}\) \cite{Pamungkas2011}, distancia asociada a separaciones entre oxígenos pertenecientes al mismo tetraedro o a tetraedros vecinos enlazados. Por su parte, la función \(g_{Si-Si}(r)\) presenta un primer pico alrededor de \(3.1\ \si{\angstrom}\) \cite{Pamungkas2011}, correspondiente a la distancia media entre átomos de silicio conectados mediante puentes de oxígeno (\(Si-O-Si\)). La posición de ambos máximos concuerda con los valores estructurales esperados para sílice descritos en la literatura.
+
+Más allá del primer entorno de coordinación, las funciones \(g(r)\) presentan máximos secundarios y regiones de mayor probabilidad relativa, aunque considerablemente más anchos y menos intensos que el primer pico. Estas oscilaciones amortiguadas decrecen progresivamente hacia la unidad. A diferencia de un sólido cristalino, donde aparecerían máximos periódicos bien definidos a largas distancias debido al orden translacional, en este caso únicamente persiste un orden local y de corto alcance.
+
+Las líneas discontinuas representadas en la Figura \ref{fig:rdf_analisis} indican las distancias de equilibrio teóricas derivadas del potencial de Born--Mayer--Huggins modificado por van Beest, Kramer y van Santen (BKS). La coincidencia entre dichas distancias y las posiciones de los máximos principales de las RDF valida tanto la correcta implementación del potencial interatómico como la estabilidad estructural alcanzada durante la etapa de equilibración.
+
+
+
+
+\begin{figure}[hbtp]
+  \begin{center}
+    \includegraphics[width=0.75\textwidth]{figures/rdf_subplots.pdf}
+  \end{center}
+  \caption{Funciones de distribución radial $g(r)$ para los pares Si--O, O--O y Si--Si. Las líneas discontinuas indican las distancias teóricas de equilibrio para el potencial BKS, confirmando la correcta reproducción de la estructura tetraédrica local del $SiO_2$.}\label{fig:rdf_analisis}
+\end{figure}
+
+\subsection{Fase de producción y cálculo de la conductividad térmica}
+Una vez alcanzado el equilibrio térmico a $300$~K, se inicia la fase de producción de datos mediante el método de Müller--Plathe (rNEMD). El núcleo de este procedimiento reside en la imposición de un flujo de calor conocido mediante el intercambio de energía cinética entre regiones específicas del dominio, permitiendo que el sistema evolucione hacia un estado estacionario fuera del equilibrio.
+
+En la implementación realizada, el comando \texttt{fix thermal/conductivity} (MP) divide la supercelda en $N_{bins}=30$ láminas ortogonales al eje $z$. Siguiendo el algoritmo de intercambio, se identifican el átomo más energético en la capa central y el menos energético en las capas extremas, intercambiando sus momentos lineales. La energía total transferida, $\Delta E$, es acumulada por el software y accesible mediante la variable \texttt{f\_MP}. El flujo de calor neto $J$ se calcula entonces como:
+\begin{equation}
+  J = \frac{\Delta E}{2 \cdot A \cdot \Delta t},
+  \label{eq:heat_flux}
+\end{equation}
+donde $A$ es el área transversal de la supercelda ($3\times 3 \times \ell^2$, plano $xy$), $\Delta t$ es el tiempo total de la etapa de producción y el factor 2 surge de la periodicidad del sistema, ya que la energía fluye en dos direcciones desde la fuente hacia el sumidero dentro de la celda de simulación. En nuestro script, con un \textit{timestep} de $0.766$~fs y una duración de producción de $2 \times 10^6$ pasos, el intervalo temporal analizado corresponde a $\sim 1.53$~ns, tiempo suficiente para garantizar la convergencia estadística del flujo. El valor del paso se ha elegido acorde a la derivación de la ecuación de movimiento adimensional, que para el silicio se sitúa en $t_u = 0.0766 \text{ ps}$, de modo que nuestro paso de tiempo lo sitúamos en $dt = 0.01 t_u$, siguiendo el mismo planteamiento realizado en el artículo de G.Volz \cite{Volz2000} y duplicando el intervalo temporal realizado por su parte, que lo sitúan en $\approx 0.76\text{ ns}$, extensión de varios tiempos de relajación media fonónica. La duplicación temporal se realiza en nuestro caso para solventar los efectos de una muy inferior cantidad de partículas totales.
+
+\subsubsection{Análisis del gradiente térmico ($\nabla T$)}
+Como ya se adelantó, se discretiza el sistema en particiones o \textit{chunks} espaciales mediante \texttt{compute chunk/atom} para obtener una resolución detallada del perfil térmico. La temperatura local de cada \textit{bin} se promedia temporalmente cada $5 \times 10^5$ pasos usando \texttt{fix ave/chunk}, mitigando el ruido térmico inherente a la escala atómica.
+
+El gradiente de temperatura, $dT/dz$, se obtiene mediante post-procesamiento, siguiendo un ajuste lineal por mínimos cuadrados de los datos almacenados tras el periodo de producción. Los datos directamente obtenidos de la simulación para el caso representativo de la supercelda $3\times 3\times 8\ (L=5.7 \text{ nm})$ se presentan en la Figura~\ref{fig:temperature_profile_L8}, mientras que los ajustes lineales aparecen en la Figura~\ref{fig:profile_300K_56A}.
+
+Para evitar los efectos de borde no lineales cerca de las zonas donde el \texttt{fix MP} inyecta y extrae energía, el script de post-procesamiento descarta los \textit{bins} inmediatos a los focos térmicos (capas extremas y centrales). El número de puntos descartados se determina mediante un criterio de exclusión basado en fracciones de la longitud total del sistema, con el objetivo de aislar la región de transporte difusivo puro. En esta etapa, se definen intervalos para el ajuste lineal que omiten el $10\%$ inicial del dominio ($z \in [0,\ 0.10L]$) y el $5\%$ final ($z \in [0.95L,\ L]$), así como una franja de seguridad del $5\%$ en torno a la zona central de intercambio ($z \in [0.50L,\ 0.55L]$). Esta criba de datos es fundamental para eliminar las regiones de no-equilibrio local donde la distribución de velocidades atómicas se ve alterada artificialmente por el algoritmo de intercambio de momentos, y donde el esparcimiento fonónico en régimen balístico predomina sobre el régimen difusivo de Fourier. Cabe indicar que el perfil de temperaturas resultante presenta su máximo en la región central debido a la disposición de los focos caliente (centro) y fríos (extremos) impuesta por la periodicidad del método.
+
+No obstante, se ha de adelantar una de las fuentes de incertidumbre principales identificadas: la discretización espacial del dominio. En el script implementado, se emplean dos esquemas de partición distintos: el comando \texttt{fix MP} utiliza 30 \textit{bins} para el intercambio de momentos lineales, mientras que el perfil de temperatura se registra mediante \texttt{compute chunk/atom} con un espesor de lámina de $0.025$ en unidades reducidas, lo que equivale a una resolución de 40 \textit{chunks}. Como se observa en la Figura~\ref{fig:rnemd_k_vs_thickness}, el error asociado a la conductividad térmica (que se explicará posteriormente) presenta una dependencia crítica con el espesor $L$. El sistema de $L = 5.7$ nm ($3\times 3\times 8$) muestra la mejor convergencia estadística, mientras que la imprecisión aumenta significativamente en la supercelda de mayor tamaño ($L = 8.5$ nm). Se hipotiza que mantener un número fijo de particiones conforme aumenta el volumen del sistema degrada la relación señal-ruido. Al aumentar $L$ manteniendo el número de \textit{chunks}, el volumen de cada lámina crece, pero si la densidad de eventos de intercambio de energía no escala proporcionalmente, las fluctuaciones térmicas locales pueden dificultar la convergencia del gradiente.
+
+Esta observación sugiere que la discretización del dominio debe optimizarse de forma dinámica. Una resolución excesivamente fina (muchos \textit{bins}) en sistemas pequeños reduce el número de átomos por lámina por debajo del límite estadístico necesario para definir una temperatura local estable mediante el teorema de equipartición. Por el contrario, una resolución burda en sistemas grandes puede ocultar no-linealidades cerca de los focos. El equilibrio observado en el caso de $n=8$ indica que la densidad de muestreo y el tiempo de producción de $1.53$ ns son óptimos para esa escala, mientras que para espesores mayores se requeriría un ajuste en la frecuencia de intercambio o en la densidad de las láminas, sin que este sacrificase la precisión en los casos de menor espesor.
+
+Volviendo al \textit{post-procesado} de los valores obtenidos, a continuación, se realizan dos ajustes independientes para cada mitad de la supercelda cribada y se construye el gradiente térmico a través de la media aritmética entre ambas pendientes:
+\begin{equation}
+  \left| \frac{dT}{dz} \right|_{avg} = \frac{1}{2} \left( \left| \sigma_{izq} \right| + \left| \sigma_{der} \right| \right),
+\end{equation}
+donde $\sigma$ representa la pendiente de la regresión lineal en cada región (véase Figura~\ref{fig:profile_300K_56A}). Los valores obtenidos de los distintos gradientes térmicos se transforman en valores de conductividad térmica en función del espesor a través de la ley de Fourier a lo largo de la dirección de transporte considerada,
+
+\begin{equation}
+  k(L)=\frac{J}{\left|\dfrac{dT}{dz}\right|_{avg}},
+  \label{eq:fourier_k}
+\end{equation}
+
+donde $J$ es el flujo térmico estacionario impuesto mediante el algoritmo de Müller--Plathe (ecuación~\eqref{eq:heat_flux}), dependiente de $\Delta E$ que se almacena y actualiza durante la simulación en la variable \texttt{f\_MP}, y de $\Delta t$ intervalo de tiempo transcurrido  desde el inicido hasta cada actualización precisada en el \textit{script}. Por otro lado, $\left|dT/dz\right|_{avg}$ corresponde al gradiente térmico medio obtenido a partir de los ajustes lineales descritos anteriormente. De este modo, para cada longitud de supercelda $L$ se obtiene un valor independiente de conductividad térmica efectiva $k(L)$. La Figura~\ref{fig:rnemd_k_vs_thickness} representa precisamente la evolución de estos valores de conductividad en función del espesor de la muestra simulada. Cada punto de la gráfica se construye a partir del cociente entre el flujo térmico acumulado durante la fase de producción y el gradiente térmico obtenido mediante regresión lineal en la región difusiva correspondiente a esa supercelda. Las barras de error reflejan la incertidumbre asociada principalmente a la determinación de la pendiente del perfil de temperaturas, siendo ésta la magnitud que presenta una mayor sensibilidad a las fluctuaciones estadísticas.
+
+Es importante señalar que la dependencia observada entre $k$ y $L$ no debe interpretarse como una variación intrínseca de la conductividad térmica de la sílice, sino como una manifestación de los efectos de tamaño finito inherentes a las simulaciones de dinámica molecular no equilibrada. Cuando la longitud característica de la celda es comparable a las longitudes libres medias efectivas de los fonones que contribuyen al transporte térmico, la hipótesis de difusión macroscópica deja de cumplirse estrictamente y la conductividad obtenida depende de la dimensión del sistema. Como consecuencia, los valores $k(L)$ calculados para cada espesor constituyen aproximaciones de tamaño finito al valor macroscópico buscado.
+
+Por tanto, el conjunto de gradientes térmicos obtenidos para las distintas superceldas no sólo permite determinar la conductividad térmica asociada a cada configuración simulada, sino también analizar la convergencia del régimen difusivo y evaluar la magnitud de los efectos de tamaño finito. Esta dependencia con el espesor se empleará posteriormente para estimar la conductividad térmica en el límite termodinámico, correspondiente a una longitud de transporte suficientemente grande para que las contribuciones balísticas resulten despreciables frente al mecanismo difusivo descrito por la ley de Fourier.
+
+
+\begin{figure}[hbtp]
+  \begin{center}
+    \includegraphics[width=0.85\textwidth]{figures/temperature_profile_L8.pdf}
+  \end{center}
+  \caption{Evolución temporal del perfil de temperatura obtenido mediante RNEMD para la muestra de $\mathrm{SiO_2}$ con longitud característica de $L=5.7$ nm. Se observa la formación progresiva del gradiente térmico estacionario tras la imposición del flujo de calor.}
+  \label{fig:temperature_profile_L8}
+\end{figure}
+
+
+\begin{figure}[hbtp]
+  \begin{center}
+    \includegraphics[width=0.85\textwidth]{figures/profile_300K_56A.pdf}
+  \end{center}
+  \caption{Perfil de temperatura estacionario para el sistema de $\mathrm{SiO_2}$ a $300\,\mathrm{K}$ y espesor efectivo de $5.7$ nm. Las pendientes correspondientes a los ajustes izquierdo y derecho permiten, según su promedio, calcular la conductividad térmica mediante la ley de Fourier. Dicho valor de TC se añade posteriormente a la Figura \ref{fig:rnemd_k_vs_thickness}.}
+  \label{fig:profile_300K_56A}
+\end{figure}
+
+
+
+\subsubsection{Extrapolación al sistema infinito}
+Debido a la dispersión de los fonones en los límites del dominio de simulación, la conductividad térmica efectiva $\kappa_{eff}$ obtenida mediante la ecuación \eqref{eq:rnemd_k} presenta una fuerte dependencia con el espesor $L$ del sistema. Para recuperar el valor de \textit{bulk} ($\kappa_{\infty}$), se emplea el formalismo de la resistencia térmica inversa propuesto por Schelling \textit{et al.}~\cite{Schelling2002}:
+\begin{equation}
+  \frac{1}{\kappa_{eff}} = \frac{1}{\kappa_{\infty}} \left( 1 + \frac{\lambda}{L/2} \right),
+  \label{eq:extrapolation}
+\end{equation}
+donde $\lambda$ representa el camino libre medio efectivo de los portadores de calor. Realizando simulaciones para superceldas desde $n=4$ hasta $n=16$, se construye la relación lineal $1/\kappa$ vs $1/L$. El intercepto con el eje de ordenadas ($1/L \to 0$) proporciona la conductividad térmica del $SiO_2$ en el límite termodinámico. Cabe destacar que el ajuste lineal se realiza mediante una regresión ponderada, donde los pesos de cada punto se asignan de acuerdo a la propagación de la incertidumbre estadística obtenida en la etapa de producción, $\delta(1/k) = \delta k / k^2$, asegurando así que las muestras con menor varianza térmica tengan un mayor peso en la determinación del valor de \textit{bulk}.
+
+El valor obtenido a través del intercepto del ajuste lineal sitúa la conductividad térmica del \textit{bulk} en
+\begin{equation}
+  k = 4.69\pm 0.87 \text{ W/mK}.
+  \label{eq:TCobtained}
+\end{equation}
+Este valor entra dentro del rango esperado para la sílice formada.
+
+A partir de la pendiente del ajuste lineal realizado, se estima un camino libre medio efectivo de los portadores de calor de
+\begin{equation}
+  \lambda = 3.12 \pm 0.77 \text{ nm}.
+  \label{eq:lambdavalue}
+\end{equation}
+Este valor es coherente con la escala de las superceldas empleadas ($2.8$--$8.54$~nm), situando las simulaciones en un régimen donde los efectos de tamaño finito son apreciables pero permiten una extrapolación firme hacia el límite termodinámico. El orden de magnitud obtenido para $\lambda$ es característico de los modos vibracionales de alta frecuencia en silicatos cristalinos a temperatura ambiente, donde la dispersión fonón--fonón limita el transporte térmico a la escala nanométrica.
+
+\begin{figure}[hbtp]
+  \begin{center}
+    \includegraphics[width=0.85\textwidth]{figures/rnemd_k_vs_thickness.pdf}
+  \end{center}
+  \caption{Dependencia de la conductividad térmica calculada mediante RNEMD con el espesor del sistema simulado. La tendencia observada refleja los efectos de tamaño finito asociados al transporte fonónico en las simulaciones atomísticas.}
+  \label{fig:rnemd_k_vs_thickness}
+\end{figure}
+
+
+\begin{figure}[hbtp]
+  \begin{center}
+    \includegraphics[width=0.85\textwidth]{figures/bulk_extrapolation.pdf}
+  \end{center}
+  \caption{
+    Dependencia de $1/k$ con respecto de $1/L$ mediante rNEMD. 
+    El valor de bulk $k_\infty$ se obtiene del intercepto en el límite $1/L \to 0$ usando un ajuste lineal ponderado.
+  }
+  \label{fig:bulk_extrapolation}
+\end{figure}
+
+
+\subsubsection{Discusión y validación de los resultados de conductividad térmica}
+
+El valor de conductividad térmica obtenido, $k_{\infty} = 4.69 \pm 0.87 \text{ W/mK}$, se sitúa en un rango superior al valor típico de la sílice amorfa ($\sim 1.4 \text{ W/mK}$), lo cual es físicamente coherente dado que nuestro sistema se ha modelizado a partir de una estructura cristalina de cuarzo $\alpha$. En sistemas cristalinos, la ausencia de desorden estructural permite que los modos vibracionales (fonones) mantengan la coherencia a mayores distancias, incrementando la transferencia neta de energía. No obstante, el valor obtenido es inferior al del cuarzo monocristalino puro a $300$~K ($\sim 6-12 \text{ W/mK}$ dependiendo de la orientación cristalográfica), una discrepancia que puede atribuirse a varios factores. Los primeros a resaltar serían los efectos de la discretización del potencial. El potencial BKS, aunque robusto para propiedades estructurales, tiende a sobreestimar o subestimar la conductividad dependiendo de la precisión en el cálculo de las interacciones de largo alcance y el truncamiento de las fuerzas de van der Waals.
+
+Otro factor de igual relevancia es la dispersión fonónica en la interfase. En el método rNEMD, la imposición de focos fríos y calientes actúa como un centro de dispersión inelástica. Dado que $\lambda = 3.12 \text{ nm}$ es una fracción significativa de la longitud total de las superceldas menores, una parte del transporte ocurre en régimen cuasi-balístico, lo que incrementa la sensibilidad del ajuste de Schelling.
+
+Sin embargo, a la vista de los resultados, se hipotetiza que la construcción geométrica de la supercelda constituye una fuente adicional de incertidumbre sistémica. La transformación afín realizada para convertir la celda unidad primitiva (de estructura trigonal y simetría $P3$) en una celda ortogonal/cúbica para facilitar la simulación, introduce ligeras modificaciones en las constantes elásticas y en la dispersión de los modos acústicos. Asimismo, el valor del parámetro de red empleado, $\ell = 7.12$~\AA, ligeramente inferior al reportado por Huang \textit{et al.} \cite{Huang2009}, podría inducir un estado de tensión residual o una variación en el volumen específico que afecte a la frecuencia de colisión fonónica. Estas discrepancias estructurales, aunque sutiles, pueden propagar una incertidumbre que perturbe el gradiente térmico y, finalmente, la determinación precisa de la conductividad de \textit{bulk}.
+
+La incertidumbre reportada en la ecuación \eqref{eq:TCobtained} ($18.5\%$) y en el camino libre medio \eqref{eq:lambdavalue} ($24.7\%$) refleja la dificultad intrínseca de promediar gradientes térmicos en sistemas de dimensiones nanométricas. Tal como se anticipó en la fase de producción, el ruido estadístico derivado del reducido número de átomos en las superceldas $3 \times 3 \times n$ se propaga a través de la pendiente del ajuste de la resistencia térmica inversa. Sin embargo, la linealidad observada en la relación $1/k$ vs $1/L$ (véase Figura~\ref{fig:bulk_extrapolation}) confirma que el formalismo de Schelling es aplicable y que el sistema ha superado los tiempos de relajación necesarios para alcanzar un estado estacionario fuera del equilibrio.
+
+El valor de $\lambda \approx 3.12 \text{ nm}$ sugiere que para eliminar completamente los efectos de tamaño finito en simulaciones directas de NEMD sin recurrir a la extrapolación, se requerirían dominios de simulación con longitudes $L \gg 10\lambda$ ($\sim 30 \text{ nm}$), lo cual implicaría un coste computacional significativamente superior. Por tanto, el compromiso alcanzado mediante el uso de superceldas menores y el posterior ajuste ponderado constituye una estrategia eficiente y rigurosa para la caracterización del transporte térmico en este material.
+
+Adicionalmente, conviene distinguir entre las fuentes de incertidumbre de naturaleza estadística y aquellas asociadas al propio modelo físico empleado. Las primeras están relacionadas con el tiempo finito de simulación, el número limitado de configuraciones muestreadas y las fluctuaciones térmicas inherentes a sistemas nanométricos. Aunque el promedio temporal realizado durante $1.53$ ns permite reducir significativamente el ruido, la convergencia completa del gradiente térmico constituye un problema particularmente exigente, ya que pequeñas variaciones en la pendiente obtenida mediante regresión lineal se amplifican directamente al calcular la conductividad a través de la ley de Fourier.
+
+Por otra parte, las incertidumbres sistemáticas son potencialmente más relevantes. En primer lugar, la descripción de las interacciones atómicas mediante el potencial BKS introduce una aproximación inherente al problema. Si bien este potencial reproduce satisfactoriamente numerosas propiedades estructurales y energéticas de la sílice, no fue parametrizado específicamente para optimizar el transporte térmico. En consecuencia, pequeñas desviaciones en las frecuencias vibracionales o en las tasas de dispersión fonónica pueden trasladarse a diferencias apreciables en la conductividad obtenida.
+
+En segundo lugar, la metodología RNEMD impone artificialmente un flujo de calor mediante intercambios discretos de momento lineal. Aunque este procedimiento conserva rigurosamente la energía total del sistema y ha demostrado una gran robustez numérica, la presencia de regiones de intercambio puede alterar localmente la distribución de fonones respecto a un sistema sometido a un gradiente térmico natural. La necesidad de excluir regiones próximas a los focos térmicos constituye una manifestación directa de este efecto. Véase además la ya comentada problemática con respecto a la resolución fija en cuanto a particiones (\textit{bins}) de la implementación, que introduce un paradigma de precisión en el que el número de particiones tiene que ser dinámico y adaptarse así al número de partículas y tamaño del sistema.
+
+Finalmente, la extrapolación al límite termodinámico supone que la dependencia entre la resistencia térmica inversa y el inverso de la longitud puede describirse adecuadamente mediante un comportamiento lineal. Aunque los resultados obtenidos, así como la ley de Fourier, respaldan esta hipótesis, la inclusión de superceldas adicionales de mayor longitud permitiría verificar con mayor rigor la validez de dicha aproximación y reducir la incertidumbre asociada al intercepto utilizado para determinar la conductividad \textit{bulk}.
+
+\section{Conclusiones}
+
+En este trabajo se ha implementado una metodología completa de dinámica molecular clásica para la determinación de la conductividad térmica de la sílice cristalina mediante el método de Müller--Plathe. La estrategia seguida ha permitido conectar la descripción microscópica del sistema, basada en las interacciones interatómicas del potencial BKS y el tratamiento electrostático PPPM, con una propiedad macroscópica de transporte obtenida a partir de la ley de Fourier.
+
+La fase inicial de validación confirmó la estabilidad estructural y termodinámica de las superceldas simuladas. La conservación de la temperatura objetivo y la consistencia de las funciones de distribución radial con los datos bibliográficos disponibles indicaron que la estructura empleada constituye un punto de partida adecuado para el estudio de las propiedades de transporte.
+
+Posteriormente, una vez garantizado el anterior punto, mediante simulaciones RNEMD realizadas sobre superceldas de distinto espesor, se obtuvieron perfiles térmicos estacionarios y gradientes de temperatura compatibles con un régimen predominantemente difusivo. El análisis de estos gradientes permitió calcular la conductividad térmica efectiva de cada sistema a través de la ley de Fourier y estudiar su dependencia con el tamaño de la muestra. Como era esperable, la conductividad obtenida mostró una marcada dependencia con la longitud de transporte debido a los efectos de tamaño finito y a la naturaleza parcialmente balística del transporte fonónico a escala nanométrica.
+
+La extrapolación de los resultados al límite termodinámico mediante el formalismo de Schelling condujo a un valor de conductividad térmica de
+\[
+  k_{\infty}=4.69 \pm 0.87\ \mathrm{W\,m^{-1}K^{-1}},
+\]
+acompañado de un camino libre medio efectivo de
+\[
+  \lambda = 3.12 \pm 0.77\ \mathrm{nm}.
+\]
+Ambos resultados presentan un orden de magnitud físicamente razonable para sistemas basados en sílice cristalina y son consistentes con la escala espacial de las simulaciones realizadas, aunque también reflejan los efectos finitos y la necesidad de una extensión del estudio hacia sistemas de mayor dimensionalidad.
+
+Las principales fuentes de incertidumbre identificadas se encuentran asociadas al tamaño limitado de las superceldas, la discretización espacial utilizada para la construcción del perfil térmico, el tiempo finito de producción, la sensibilidad del ajuste lineal empleado para determinar los gradientes y las limitaciones inherentes al potencial interatómico utilizado. Entre ellas, la dependencia con el tamaño del sistema constituye probablemente el factor dominante, ya que afecta simultáneamente a la convergencia estadística y a la propia validez del régimen difusivo macroscópico.
+
+Como líneas futuras de trabajo, resultaría especialmente interesante ampliar el conjunto de simulaciones hacia longitudes superiores a $20$--$30$ nm para reducir la influencia de los efectos balísticos, incrementar el tiempo de producción para mejorar la convergencia estadística de los gradientes térmicos y comparar los resultados obtenidos con potenciales interatómicos más modernos. Del mismo modo, la aplicación paralela de métodos basados en Green--Kubo permitiría contrastar los resultados obtenidos mediante enfoques de equilibrio y no equilibrio, proporcionando una validación adicional de la conductividad calculada. No obstante, todo ello supondría un coste computacional y de tiempo del cual no se dispone para esta práctica, además de que se encuentran fuera de los objetivos de la misma, que eran construir un mecanismo modular y metódico que condujese hacia una obtención del valor de la conductividad térmica del material y que permitiese su ampliación o adaptación a otros sistemas pendientes de estudio.
+
+En definitiva, los resultados obtenidos demuestran que la dinámica molecular constituye una herramienta capaz de reproducir de forma coherente los mecanismos fundamentales del transporte térmico en materiales dieléctricos, así como de proporcionar estimaciones cuantitativas razonables de la conductividad térmica a partir exclusivamente de la descripción atomística del sistema.
+
+
+
+
+
+
+
+
+
+
+
+\nocite{*}
+\newpage
+\printbibliography[title={Bibliografía}]
+\end{document}
