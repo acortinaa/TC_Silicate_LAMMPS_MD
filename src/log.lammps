@@ -1,0 +1,1 @@
+ERROR on proc 0: Cannot open input script build_silica.lmp: No such file or directory (src/debug/lammps/lammps-stable_22Jul2025_update3/src/lammps.cpp:565)
