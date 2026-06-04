@@ -150,7 +150,7 @@ def graph_rdf(filename):
     try:
         blocks = []
         current_block = []
-        
+
         with open(filename, 'r') as f:
             for line in f:
                 if line.startswith('#'): continue
@@ -168,7 +168,7 @@ def graph_rdf(filename):
             return
 
         df_rdf = pd.DataFrame(blocks[-1]).apply(pd.to_numeric)
-        
+
         r = df_rdf.iloc[:, 1]
         g_sio = df_rdf.iloc[:, 2]
         g_oo = df_rdf.iloc[:, 4]
@@ -203,9 +203,8 @@ def graph_rdf(filename):
             ax.grid(True, alpha=0.3, ls=':')
 
         plt.tight_layout()
-        plt.savefig(path_figures + "rdf_subplots.pdf", bbox_inches='tight')
         plt.savefig(path_figures + "rdf_subplots.png", dpi=300, bbox_inches='tight')
-        
+
     except Exception as e:
         print(f"Error processing RDF: {e}")
 

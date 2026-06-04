@@ -144,6 +144,7 @@
       \field{edition}{2}
       \field{title}{Understanding Molecular Simulation: From Algorithms to Applications}
       \field{year}{2002}
+      \true{nocite}
     \endentry
     \entry{Huang2009}{article}{}{}
       \name{author}{4}{}{%
@@ -323,6 +324,37 @@
       \range{pages}{4}
       \verb{doi}
       \verb 10.1063/1.473271
+      \endverb
+    \endentry
+    \entry{Ndose1984}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=db3457a5be5bcbb5d8935986f68c2507}{%
+           family={Nosé},
+           familyi={N\bibinitperiod},
+           given={Shuichi},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{db3457a5be5bcbb5d8935986f68c2507}
+      \strng{fullhash}{db3457a5be5bcbb5d8935986f68c2507}
+      \strng{fullhashraw}{db3457a5be5bcbb5d8935986f68c2507}
+      \strng{bibnamehash}{db3457a5be5bcbb5d8935986f68c2507}
+      \strng{authorbibnamehash}{db3457a5be5bcbb5d8935986f68c2507}
+      \strng{authornamehash}{db3457a5be5bcbb5d8935986f68c2507}
+      \strng{authorfullhash}{db3457a5be5bcbb5d8935986f68c2507}
+      \strng{authorfullhashraw}{db3457a5be5bcbb5d8935986f68c2507}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Journal of Chemical Physics}
+      \field{number}{1}
+      \field{title}{A Unified Formulation of the Constant Temperature Molecular Dynamics Methods}
+      \field{volume}{81}
+      \field{year}{1984}
+      \field{pages}{511\bibrangedash 519}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1063/1.447334
       \endverb
     \endentry
     \entry{Pamungkas2011}{article}{}{}

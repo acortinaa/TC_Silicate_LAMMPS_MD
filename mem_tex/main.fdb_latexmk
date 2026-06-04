@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1780231094.76952 "main.bcf" "main.bbl" "main" 1780235153.13445 0
-  "bibliografia.bib" 1780231091.51637 4142 41b0905b860a477051c449cdaaeb1435 ""
-  "main.bcf" 1780235152.99307 110223 b691c7fdc32c3557ce4f643734a0acbd "pdflatex"
+["biber main"] 1780585545.55135 "main.bcf" "main.bbl" "main" 1780587920.64157 0
+  "bibliografia.bib" 1780328874.86497 4443 115df7ba35d35692586d184d7d178551 ""
+  "main.bcf" 1780587920.49526 110217 73b8873b951644fab4510bb53643988e "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1780235151.12432 "main.tex" "main.pdf" "main" 1780235153.13478 0
+["pdflatex"] 1780587918.5764 "main.tex" "main.pdf" "main" 1780587920.64194 0
   "/usr/share/texmf-dist/fonts/enc/dvips/base/8r.enc" 1775415801 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1775415801 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/share/texmf-dist/fonts/tfm/adobe/symbol/psyr.tfm" 1775415801 1408 5937f58aa508ea2cea4901c07d10f5fe ""
@@ -296,20 +296,20 @@
   "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1779736705 5381232 ac2fa53a8f814d112ea18529d34941ef ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1779736690 2349411 6b03b5c3af4a3d76fa2744ea546e90c3 ""
-  "figures/bulk_extrapolation.pdf" 1780152438.78833 231299 beb353222f85badbb38a7987c294ecbd ""
-  "figures/profile_300K_56A.pdf" 1780152437.16212 201496 8a767ad4c9a7f7a325be8e1f65f6396e ""
-  "figures/rdf_subplots.pdf" 1780152434.74279 168104 62597e622a5c69c95ce457775489cf3f ""
+  "figures/bulk_extrapolation.pdf" 1780329261.36022 231299 bcc4f9a0632bde1a9ea5af98b0e9caca ""
+  "figures/profile_300K_56A.pdf" 1780329259.74317 201496 71d45a89c8df79bf8ca977ab50a670fb ""
+  "figures/rdf_subplots.pdf" 1780329257.3371 168104 3e146b7b2589d2896acf4fe94a2de8f2 ""
   "figures/render_unitcell_crystal_ortho.png" 1779100301.66375 94383 3856516dcaa90fa62b3739dc653da247 ""
-  "figures/rnemd_k_vs_thickness.pdf" 1780152438.41328 134264 4798448edbf9f47f3d3beb4bf40abfce ""
-  "figures/temperature_profile_L8.pdf" 1780152436.84607 199274 182f14b6d278af6b8b82ac22da4844db ""
-  "figures/thermo_stabilization.pdf" 1780152434.28072 173809 c493d1d6840737b00bfe81a2f5fad9f3 ""
+  "figures/rnemd_k_vs_thickness.pdf" 1780329260.99221 134264 39b6e4acf0bd8421e39252ca42f8a3d1 ""
+  "figures/temperature_profile_L8.pdf" 1780329259.42516 199274 1d5b3be01d2748be3e983785bfc64c79 ""
+  "figures/thermo_stabilization.pdf" 1780329256.87409 173809 97bd631fcd8fcb036f368b03f25e26ec ""
   "logo.jpeg" 1770249691.03942 118451 942dab3882d7d664b98fce6dafe918e0 ""
-  "main.aux" 1780235152.98859 11645 88d84b0d0cc7f7fa59b84fef9cc9406e "pdflatex"
-  "main.bbl" 1780231095.53357 18756 b746cc2d6ff34d51ba9a3838d4983a25 "biber main"
-  "main.out" 1780235152.99107 3170 a55881c9bf4a444810f6414b63b50503 "pdflatex"
-  "main.run.xml" 1780235152.99468 2307 531e499b1a7f4d649f9e350d9af93e36 "pdflatex"
-  "main.tex" 1780235149.33888 69104 b3589de3c5e4adad0fcf39285f5801ae ""
-  "main.toc" 1780235152.99468 1365 c0c61a8a6f8f336486201d7f723df28d "pdflatex"
+  "main.aux" 1780587920.49127 11708 77fd8f200b2dca2491c9b6abce262cbe "pdflatex"
+  "main.bbl" 1780585546.43065 20056 3888fd1e5832e258ba4ae4583a411302 "biber main"
+  "main.out" 1780587920.49426 3170 a55881c9bf4a444810f6414b63b50503 "pdflatex"
+  "main.run.xml" 1780587920.49739 2307 531e499b1a7f4d649f9e350d9af93e36 "pdflatex"
+  "main.tex" 1780587917.43984 73805 4356b1b18e6d2e9ba43d5a391df309f2 ""
+  "main.toc" 1780587920.49739 1365 c3273ce46c39124aa8585e8de81de43d "pdflatex"
   "template.cls" 1778237016.28949 2699 cfac8937f69eb9e5e3adccca58043ff3 ""
   (generated)
   "main.aux"

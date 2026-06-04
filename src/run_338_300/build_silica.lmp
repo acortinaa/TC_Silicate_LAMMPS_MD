@@ -2,7 +2,7 @@ units           real
 atom_style      charge
 boundary        p p p
 
-read_data       silica338.data
+read_data       silica338.data    # Confirm data file name per case
 
 pair_style      buck/coul/long 10.0
 kspace_style    pppm 1.0e-4

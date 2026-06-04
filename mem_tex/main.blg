@@ -1,18 +1,18 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'main.blg'
-[63] biber:342> INFO - === dom may 31, 2026, 14:38:15
-[76] Biber.pm:421> INFO - Reading 'main.bcf'
-[132] Biber.pm:999> INFO - Using all citekeys in bib section 0
-[146] Biber.pm:4487> INFO - Processing section 0
-[153] Biber.pm:4678> INFO - Looking for bibtex file 'bibliografia.bib' for section 0
-[154] bibtex.pm:1713> INFO - LaTeX decoding ...
-[164] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliografia.bib'
-[249] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
-[249] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[250] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'es-ES'
-[262] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[265] bbl.pm:779> INFO - Output to main.bbl
-[266] Biber.pm:132> WARN - legacy month field 'Mar' in entry 'Schelling2002' is not an integer - this will probably not sort properly.
-[266] Biber.pm:132> WARN - BibTeX subsystem: /tmp/biber_tmp_BlwG/499af1e6906591d6961f19d66c065a09_4222.utf8, line 13, warning: undefined macro "June"
-[266] Biber.pm:132> WARN - BibTeX subsystem: /tmp/biber_tmp_BlwG/499af1e6906591d6961f19d66c065a09_4222.utf8, line 84, warning: undefined macro "Sept"
-[266] Biber.pm:134> INFO - WARNINGS: 3
+[64] biber:342> INFO - === jue jun  4, 2026, 17:05:46
+[78] Biber.pm:421> INFO - Reading 'main.bcf'
+[136] Biber.pm:999> INFO - Using all citekeys in bib section 0
+[150] Biber.pm:4487> INFO - Processing section 0
+[158] Biber.pm:4678> INFO - Looking for bibtex file 'bibliografia.bib' for section 0
+[158] bibtex.pm:1713> INFO - LaTeX decoding ...
+[169] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliografia.bib'
+[260] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[260] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[260] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'es-ES'
+[275] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[278] bbl.pm:779> INFO - Output to main.bbl
+[279] Biber.pm:132> WARN - legacy month field 'Mar' in entry 'Schelling2002' is not an integer - this will probably not sort properly.
+[279] Biber.pm:132> WARN - BibTeX subsystem: /tmp/biber_tmp_YUwo/499af1e6906591d6961f19d66c065a09_53053.utf8, line 13, warning: undefined macro "June"
+[279] Biber.pm:132> WARN - BibTeX subsystem: /tmp/biber_tmp_YUwo/499af1e6906591d6961f19d66c065a09_53053.utf8, line 84, warning: undefined macro "Sept"
+[279] Biber.pm:134> INFO - WARNINGS: 3
