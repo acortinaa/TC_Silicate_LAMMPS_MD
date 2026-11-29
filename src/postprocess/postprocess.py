@@ -1,15 +1,15 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import scienceplots
 from matplotlib.ticker import ScalarFormatter
 from matplotlib import ticker
-from scipy.integrate import cumulative_trapezoid
-import io
-import os
-from tabulate import tabulate
 
-path_figures = "/home/alvaro/SharedFiles/master_fisica_avanzada/Fenómenos de Transporte/pec_final/mem_tex/figures/"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+SOURCE_DIR = PROJECT_ROOT / "src"
+path_figures = PROJECT_ROOT / "mem_tex" / "figures"
 
 plt.style.use(['science', 'ieee'])
 plt.rcParams.update({
@@ -139,7 +139,7 @@ def graph_thermodynamics(df):
     plt.tight_layout()
 
     plt.savefig(
-        path_figures + "thermo_stabilization.pdf",
+        path_figures / "thermo_stabilization.pdf",
         bbox_inches='tight'
     )
 
@@ -203,7 +203,7 @@ def graph_rdf(filename):
             ax.grid(True, alpha=0.3, ls=':')
 
         plt.tight_layout()
-        plt.savefig(path_figures + "rdf_subplots.png", dpi=300, bbox_inches='tight')
+        plt.savefig(path_figures / "rdf_subplots.png", dpi=300, bbox_inches='tight')
 
     except Exception as e:
         print(f"Error processing RDF: {e}")
@@ -298,7 +298,7 @@ class ReverseNEMDProcessor:
         fig = ax.get_figure()
 
         fig.savefig(
-            path_figures + f"plot_debug_{L33n}.png",
+            path_figures / f"plot_debug_{L33n}.png",
             dpi=200
         )
 
@@ -327,7 +327,7 @@ class ReverseNEMDProcessor:
             ax.grid(True, linestyle="--", alpha=0.4)
 
             fig.savefig(
-                path_figures + "temperature_profile_L8.pdf",
+                path_figures / "temperature_profile_L8.pdf",
                 dpi=300,
                 bbox_inches="tight"
             )
@@ -439,12 +439,13 @@ class ReverseNEMDProcessor:
                 df
             ),
             thickness,
-            T_nominal
+            T_nominal,
+            L33n
         )
 
         return kappa
 
-    def plot_temperature_profile(self, plot_data, thickness, temperature):
+    def plot_temperature_profile(self, plot_data, thickness, temperature, L33n=None):
         """Generates diagnostic plot of the V-shape profile and linear fits."""
 
         c_l, c_r, reg_l, reg_r, df_all = plot_data
@@ -500,7 +501,7 @@ class ReverseNEMDProcessor:
         )
 
         plt.savefig(
-            path_figures + f"profile_{temperature}K_{int(thickness)}A.pdf",
+            path_figures / f"profile_{temperature}K_{int(thickness)}A.pdf",
             dpi=300,
             bbox_inches="tight"
         )
@@ -550,7 +551,7 @@ class ReverseNEMDProcessor:
         plt.tight_layout()
 
         plt.savefig(
-            path_figures + "rnemd_k_vs_thickness.pdf",
+            path_figures / "rnemd_k_vs_thickness.pdf",
             bbox_inches='tight'
         )
 
@@ -677,39 +678,45 @@ class ReverseNEMDProcessor:
         plt.tight_layout()
 
         plt.savefig(
-            path_figures + "bulk_extrapolation.pdf",
+            path_figures / "bulk_extrapolation.pdf",
             dpi=300,
             bbox_inches='tight'
         )
 
         plt.close()
 # --- Execution ---
-if __name__ == "__main__":
-    df_thermo = extract_data_from_log('../run_338_300/log.lammps')
+def main(project_root=None):
+    global path_figures
+
+    root = Path(project_root) if project_root is not None else PROJECT_ROOT
+    source_dir = root / "src"
+    path_figures = root / "mem_tex" / "figures"
+
+    df_thermo = extract_data_from_log(source_dir / "run_338_300" / "log.lammps")
     # df_thermo = None
 
     if df_thermo is not None:
-        df_thermo.to_csv("data_extracted.csv", index=False)
-        
+        df_thermo.to_csv(source_dir / "postprocess" / "data_extracted.csv", index=False)
+
         temp_max = df_thermo['Temp'].max()
         threshold_temp = 0.9 * temp_max
         # threshold_temp = 200
-        
+
         try:
             step_threshold = df_thermo[df_thermo['Temp'] >= threshold_temp]['Step'].iloc[0]
             print(f"Dynamic Filter: T_max = {temp_max:.2f} K. Starting at Step {step_threshold} (90% T_max)")
         except IndexError:
             step_threshold = 200000
-    
+
         df_plot = df_thermo[df_thermo['Step'] >= step_threshold]
-    
+
         if not df_plot.empty:
             graph_thermodynamics(df_plot)
             # graph_thermodynamics(df_thermo)
         else:
             print("Warning: Step filter resulted in an empty DataFrame.")
 
-        graph_rdf('../lmmps_scripts/silica_rdf.dat')
+        graph_rdf(source_dir / "lmmps_scripts" / "silica_rdf.dat")
 
     # Initialize class
     rnemd = ReverseNEMDProcessor()
@@ -718,23 +725,23 @@ if __name__ == "__main__":
 
     # Select relative paths
     runs = [
-        # ("../run_332_300", 2, 300),
-        ("../run_334_300", 4, 300),
-        ("../run_336_300", 6, 300),
-        ("../run_338_300", 8, 300),
-        ("../run_3310_300", 10, 300),
-        ("../run_3312_300", 12, 300),
-        # ("../run_3314_300", 14, 300),
-        # ("../run_3316_300", 16, 300),
+        # (source_dir / "run_332_300", 2, 300),
+        (source_dir / "run_334_300", 4, 300),
+        (source_dir / "run_336_300", 6, 300),
+        (source_dir / "run_338_300", 8, 300),
+        (source_dir / "run_3310_300", 10, 300),
+        (source_dir / "run_3312_300", 12, 300),
+        # (source_dir / "run_3314_300", 14, 300),
+        # (source_dir / "run_3316_300", 16, 300),
     ]
 
     for run_path, L33n, temperature in runs:
 
-        temp_file = os.path.join(run_path, "temp_profile.dat")
-        log_file = os.path.join(run_path, "log.lammps")
+        temp_file = run_path / "temp_profile.dat"
+        log_file = run_path / "log.lammps"
 
         # Skip unfinished simulations
-        if not os.path.exists(temp_file):
+        if not temp_file.exists():
             print(f"[WARNING] Missing file: {temp_file}")
             continue
 
@@ -751,3 +758,7 @@ if __name__ == "__main__":
 
     rnemd.plot_comparison()
     rnemd.plot_bulk_extrapolation()
+
+
+if __name__ == "__main__":
+    main()

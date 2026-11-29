@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1780585545.55135 "main.bcf" "main.bbl" "main" 1780587920.64157 0
+["biber main"] 1780585545.55135 "main.bcf" "main.bbl" "main" 1781862522.01811 0
   "bibliografia.bib" 1780328874.86497 4443 115df7ba35d35692586d184d7d178551 ""
-  "main.bcf" 1780587920.49526 110217 73b8873b951644fab4510bb53643988e "pdflatex"
+  "main.bcf" 1781862521.90819 110217 73b8873b951644fab4510bb53643988e "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1780587918.5764 "main.tex" "main.pdf" "main" 1780587920.64194 0
+["pdflatex"] 1781862520.46473 "main.tex" "main.pdf" "main" 1781862522.01838 0
   "/usr/share/texmf-dist/fonts/enc/dvips/base/8r.enc" 1775415801 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1775415801 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/share/texmf-dist/fonts/tfm/adobe/symbol/psyr.tfm" 1775415801 1408 5937f58aa508ea2cea4901c07d10f5fe ""
@@ -294,8 +294,8 @@
   "/usr/share/texmf-dist/tex/latex/url/url.sty" 1775415801 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "/usr/share/texmf-dist/tex/latex/xcolor/xcolor.sty" 1775415801 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
-  "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1779736705 5381232 ac2fa53a8f814d112ea18529d34941ef ""
-  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1779736690 2349411 6b03b5c3af4a3d76fa2744ea546e90c3 ""
+  "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1780594361 5381232 ac2fa53a8f814d112ea18529d34941ef ""
+  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1780594342 2349414 3a85992bc6e38f999884292fd0e5e26c ""
   "figures/bulk_extrapolation.pdf" 1780329261.36022 231299 bcc4f9a0632bde1a9ea5af98b0e9caca ""
   "figures/profile_300K_56A.pdf" 1780329259.74317 201496 71d45a89c8df79bf8ca977ab50a670fb ""
   "figures/rdf_subplots.pdf" 1780329257.3371 168104 3e146b7b2589d2896acf4fe94a2de8f2 ""
@@ -304,12 +304,12 @@
   "figures/temperature_profile_L8.pdf" 1780329259.42516 199274 1d5b3be01d2748be3e983785bfc64c79 ""
   "figures/thermo_stabilization.pdf" 1780329256.87409 173809 97bd631fcd8fcb036f368b03f25e26ec ""
   "logo.jpeg" 1770249691.03942 118451 942dab3882d7d664b98fce6dafe918e0 ""
-  "main.aux" 1780587920.49127 11708 77fd8f200b2dca2491c9b6abce262cbe "pdflatex"
+  "main.aux" 1781862521.90419 11708 77fd8f200b2dca2491c9b6abce262cbe "pdflatex"
   "main.bbl" 1780585546.43065 20056 3888fd1e5832e258ba4ae4583a411302 "biber main"
-  "main.out" 1780587920.49426 3170 a55881c9bf4a444810f6414b63b50503 "pdflatex"
-  "main.run.xml" 1780587920.49739 2307 531e499b1a7f4d649f9e350d9af93e36 "pdflatex"
+  "main.out" 1781862521.90719 3170 a55881c9bf4a444810f6414b63b50503 "pdflatex"
+  "main.run.xml" 1781862521.90975 2307 531e499b1a7f4d649f9e350d9af93e36 "pdflatex"
   "main.tex" 1780587917.43984 73805 4356b1b18e6d2e9ba43d5a391df309f2 ""
-  "main.toc" 1780587920.49739 1365 c3273ce46c39124aa8585e8de81de43d "pdflatex"
+  "main.toc" 1781862521.90975 1365 c3273ce46c39124aa8585e8de81de43d "pdflatex"
   "template.cls" 1778237016.28949 2699 cfac8937f69eb9e5e3adccca58043ff3 ""
   (generated)
   "main.aux"

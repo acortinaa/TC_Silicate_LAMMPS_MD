@@ -1,7 +1,15 @@
 *.png
 *.pdf
+!mem_tex/figures/preview_*.png
 *.ovito
 *.csv
 *.lammpstrj
 *.dat*
+!src/run_*/silica*.data
+!src/lmmps_scripts/silica*.data
+__pycache__/
+*.py[cod]
+.tmp_*/
+*.zip
+CortinaPiedraAlvaro_TFC_MD/
 
