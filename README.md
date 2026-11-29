@@ -1,5 +1,8 @@
 # Conductividad térmica de la sílice cristalina por dinámica molecular
+<<<<<<< HEAD
 ![Celda unidad](mem_tex/figures/render_unitcell_crystal.png)
+=======
+>>>>>>> bdc3772f9650dc958e357acdfbd3d9ebbc380b09
 
 Repositorio del trabajo final de *Fenómenos de Transporte* (UNED). Aquí se recoge la implementación completa, los datos de simulación, el análisis y la memoria LaTeX utilizada para estimar la conductividad térmica de SiO₂ cristalino mediante dinámica molecular clásica no equilibrada.
 
