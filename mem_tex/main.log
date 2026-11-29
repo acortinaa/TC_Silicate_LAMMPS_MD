@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.5.25)  4 JUN 2026 17:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.6.4)  19 JUN 2026 11:48
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -1695,7 +1695,7 @@ Package logreq Info: Writing requests to 'main.run.xml'.
  ) 
 Here is how much of TeX's memory you used:
  53558 strings out of 469453
- 1243459 string characters out of 5469037
+ 1243459 string characters out of 5469038
  2160900 words of memory out of 5000000
  81374 multiletter control sequences out of 15000+600000
  696097 words of font info for 148 fonts, out of 8000000 for 9000
